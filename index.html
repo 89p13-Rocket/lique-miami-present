@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LIQUE Miami — Mediterranean-Asian Waterfront Dining</title>
-<meta name="description" content="LIQUE Miami — upscale Mediterranean-Asian dining on the waterfront of North Miami Beach. Live music, Sunday brunch, private events up to 160 guests.">
+<title>LIQUE Miami — Premium Waterfront Restaurant & Nightlife Lounge</title>
+<meta name="description" content="LIQUE Miami — premium Mediterranean waterfront restaurant & lounge in North Miami Beach. Fine dining, nightlife atmosphere, private events, Sunday brunch.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -12,17 +12,25 @@
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
 :root {
-  --gold: #C9A96E;
-  --gold-light: #E2C992;
-  --gold-dark: #A68745;
-  --bg-deep: #0A0A0A;
-  --bg-card: #111111;
-  --bg-section: #080808;
-  --text: #F5F0E8;
-  --text-dim: #A09888;
-  --text-muted: #6B6259;
+  --gold: #B98D4B;
+  --gold-light: #E2CFA9;
+  --gold-dark: #94703A;
+  --neon-blue: #5EB8FF;
+  --neon-purple: #A87CFF;
+  --neon-magenta: #FF5CAA;
+  --neon-cyan: #22D3EE;
+  --neon-amber: #FF9F43;
+  --bg-deep: #021B2D;
+  --bg-card: #0A2540;
+  --bg-section: #01243B;
+  --text: #FFFFFF;
+  --text-dim: #C8D8E8;
+  --text-muted: #6A8CAB;
   --serif: 'Cormorant Garamond', Georgia, serif;
   --sans: 'Outfit', sans-serif;
+  --glow-gold: 0 0 20px rgba(185,141,75,.5), 0 0 60px rgba(185,141,75,.2);
+  --glow-neon: 0 0 20px rgba(168,124,255,.5), 0 0 60px rgba(168,124,255,.2);
+  --glow-amber: 0 0 20px rgba(255,159,67,.4), 0 0 60px rgba(255,159,67,.15);
 }
 
 html { scroll-behavior: smooth; }
@@ -45,13 +53,14 @@ body {
 .nav {
   position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
   padding: 18px 0;
+  background: linear-gradient(to bottom, rgba(2,27,45,.95), transparent);
   transition: background .4s, padding .4s, backdrop-filter .4s;
 }
 .nav.scrolled {
-  background: rgba(10,10,10,.92);
-  backdrop-filter: blur(20px);
+  background: rgba(2,27,45,.96);
+  backdrop-filter: blur(24px);
   padding: 12px 0;
-  border-bottom: 1px solid rgba(201,169,110,.12);
+  border-bottom: 1px solid rgba(185,141,75,.3);
 }
 .nav-inner {
   display: flex; align-items: center; justify-content: space-between;
@@ -61,18 +70,20 @@ body {
   font-family: var(--serif); font-weight: 300; font-size: 28px;
   letter-spacing: 8px; color: var(--gold); text-decoration: none;
   text-transform: uppercase;
+  text-shadow: 0 0 30px rgba(201,169,110,.3);
 }
 .nav-links { display: flex; gap: 32px; list-style: none; }
 .nav-links a {
   color: var(--text-dim); text-decoration: none; font-size: 13px;
   letter-spacing: 2px; text-transform: uppercase; font-weight: 400;
-  transition: color .3s; position: relative;
+  transition: color .3s, text-shadow .3s; position: relative;
 }
 .nav-links a::after {
   content: ''; position: absolute; bottom: -4px; left: 0; width: 0;
-  height: 1px; background: var(--gold); transition: width .3s;
+  height: 2px; background: linear-gradient(90deg, var(--neon-amber), var(--gold));
+  transition: width .3s;
 }
-.nav-links a:hover { color: var(--gold); }
+.nav-links a:hover { color: var(--gold); text-shadow: 0 0 12px rgba(201,169,110,.3); }
 .nav-links a:hover::after { width: 100%; }
 
 .nav-cta {
@@ -80,9 +91,19 @@ body {
   letter-spacing: 2px; text-transform: uppercase; font-weight: 500;
   background: transparent; border: 1px solid var(--gold);
   color: var(--gold); text-decoration: none;
-  transition: background .3s, color .3s;
+  transition: all .3s; min-width: 200px; text-align: center;
 }
-.nav-cta:hover { background: var(--gold); color: var(--bg-deep); }
+.nav-cta:hover {
+  border-color: var(--gold); background: rgba(185,141,75,.15);
+  box-shadow: var(--glow-gold); transform: translateY(-2px);
+}
+.nav-cta--gold {
+  background: var(--gold); color: var(--bg-deep); margin-right: 8px;
+}
+.nav-cta--gold:hover {
+  background: var(--gold-light); color: var(--bg-deep);
+  box-shadow: 0 8px 30px rgba(185,141,75,.4), 0 0 60px rgba(255,159,67,.2);
+}
 
 /* Hamburger */
 .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 8px; }
@@ -93,68 +114,123 @@ body {
 
 .mobile-menu {
   display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
-  background: rgba(10,10,10,.97); z-index: 999;
+  background: rgba(2,27,45,.98); z-index: 999;
   flex-direction: column; align-items: center; justify-content: center; gap: 28px;
 }
 .mobile-menu.open { display: flex; }
 .mobile-menu a {
   color: var(--text); text-decoration: none; font-family: var(--serif);
   font-size: 28px; letter-spacing: 4px; font-weight: 300;
-  transition: color .3s;
+  transition: color .3s, text-shadow .3s;
 }
-.mobile-menu a:hover { color: var(--gold); }
+.mobile-menu a:hover { color: var(--gold); text-shadow: 0 0 20px rgba(201,169,110,.4); }
 
 /* === HERO === */
 .hero {
   position: relative; min-height: 100vh; display: flex; align-items: center;
   justify-content: center; text-align: center; overflow: hidden;
-  background: radial-gradient(ellipse at 50% 80%, rgba(201,169,110,.06) 0%, transparent 60%),
-              var(--bg-deep);
+  background: var(--bg-deep);
+}
+.hero-video {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; opacity: .35; pointer-events: none;
 }
 
-/* Gold decorative circles */
-.hero-circle {
-  position: absolute; border-radius: 50%; border: 1px solid rgba(201,169,110,.12);
-  pointer-events: none;
+/* Nightclub light beams */
+.hero-beam {
+  position: absolute; width: 3px; height: 100vh; opacity: 0;
+  transform-origin: top center;
+  filter: blur(2px);
 }
-.hero-circle--1 {
-  width: 600px; height: 600px; top: 50%; left: 50%;
-  transform: translate(-50%, -50%);
-  animation: pulseCircle 6s ease-in-out infinite;
+.hero-beam--1 {
+  left: 15%; background: linear-gradient(to bottom, var(--neon-amber), transparent 80%);
+  animation: beamSweep 7s ease-in-out infinite;
+  transform: rotate(-15deg);
 }
-.hero-circle--2 {
-  width: 450px; height: 450px; top: 50%; left: 50%;
-  transform: translate(-50%, -50%);
-  border-color: rgba(201,169,110,.08);
-  animation: pulseCircle 6s ease-in-out 1s infinite;
+.hero-beam--2 {
+  left: 45%; background: linear-gradient(to bottom, var(--gold-light), transparent 80%);
+  animation: beamSweep 7s ease-in-out 1.5s infinite;
+  transform: rotate(5deg);
 }
-.hero-circle--3 {
-  width: 300px; height: 300px; top: 50%; left: 50%;
-  transform: translate(-50%, -50%);
-  border-color: rgba(201,169,110,.18);
-  animation: pulseCircle 6s ease-in-out 2s infinite;
+.hero-beam--3 {
+  left: 70%; background: linear-gradient(to bottom, var(--neon-magenta), transparent 80%);
+  animation: beamSweep 7s ease-in-out 3s infinite;
+  transform: rotate(12deg);
 }
-@keyframes pulseCircle {
-  0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
-  50% { transform: translate(-50%, -50%) scale(1.08); opacity: .5; }
+.hero-beam--4 {
+  left: 90%; width: 2px; background: linear-gradient(to bottom, var(--neon-purple), transparent 80%);
+  animation: beamSweep 7s ease-in-out 5s infinite;
+  transform: rotate(-8deg);
+}
+@keyframes beamSweep {
+  0%, 100% { opacity: 0; transform: rotate(-15deg); }
+  30% { opacity: .25; }
+  50% { opacity: .35; transform: rotate(15deg); }
+  70% { opacity: .25; }
 }
 
-/* Floating gold particles */
+/* Radial glow */
+.hero-glow {
+  position: absolute; border-radius: 50%; pointer-events: none;
+  filter: blur(80px);
+}
+.hero-glow--1 {
+  width: 700px; height: 700px; top: 10%; left: -15%;
+  background: radial-gradient(circle, rgba(185,141,75,.2), transparent 70%);
+  animation: glowPulse 5s ease-in-out infinite;
+}
+.hero-glow--2 {
+  width: 600px; height: 600px; bottom: 5%; right: -15%;
+  background: radial-gradient(circle, rgba(255,159,67,.15), transparent 70%);
+  animation: glowPulse 5s ease-in-out 2s infinite;
+}
+.hero-glow--3 {
+  width: 500px; height: 500px; top: 35%; left: 35%;
+  background: radial-gradient(circle, rgba(255,92,170,.1), transparent 70%);
+  animation: glowPulse 6s ease-in-out 1s infinite;
+}
+@keyframes glowPulse {
+  0%, 100% { opacity: .6; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+/* Floating particles */
 .hero-particle {
-  position: absolute; width: 3px; height: 3px; border-radius: 50%;
-  background: var(--gold); opacity: 0;
-  animation: floatUp 8s ease-in infinite;
+  position: absolute; width: 2px; height: 2px; border-radius: 50;
+  opacity: 0; animation: floatUp 10s ease-in infinite;
 }
-.hero-particle:nth-child(4) { left: 15%; animation-delay: 0s; }
-.hero-particle:nth-child(5) { left: 30%; animation-delay: 2s; }
-.hero-particle:nth-child(6) { left: 55%; animation-delay: 4s; }
-.hero-particle:nth-child(7) { left: 75%; animation-delay: 1s; }
-.hero-particle:nth-child(8) { left: 88%; animation-delay: 3s; }
+.hero-particle:nth-child(7) { left: 10%; background: var(--neon-purple); animation-delay: 0s; }
+.hero-particle:nth-child(8) { left: 25%; background: var(--gold); animation-delay: 2s; }
+.hero-particle:nth-child(9) { left: 45%; background: var(--neon-blue); animation-delay: 4s; }
+.hero-particle:nth-child(10) { left: 65%; background: var(--neon-magenta); animation-delay: 1s; }
+.hero-particle:nth-child(11) { left: 80%; background: var(--gold); animation-delay: 3s; }
+.hero-particle:nth-child(12) { left: 92%; background: var(--neon-cyan); animation-delay: 5s; }
 @keyframes floatUp {
   0% { bottom: -10px; opacity: 0; }
-  20% { opacity: .6; }
-  80% { opacity: .3; }
+  15% { opacity: .7; }
+  85% { opacity: .2; }
   100% { bottom: 100vh; opacity: 0; }
+}
+
+/* Decorative rings */
+.hero-ring {
+  position: absolute; border-radius: 50%; pointer-events: none;
+}
+.hero-ring--1 {
+  width: 500px; height: 500px; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  border: 1px solid rgba(185,141,75,.15);
+  animation: ringPulse 6s ease-in-out infinite;
+}
+.hero-ring--2 {
+  width: 350px; height: 350px; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  border: 1px solid rgba(255,159,67,.1);
+  animation: ringPulse 6s ease-in-out 1.5s infinite;
+}
+@keyframes ringPulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+  50% { transform: translate(-50%, -50%) scale(1.1); opacity: .4; }
 }
 
 .hero-content {
@@ -163,11 +239,17 @@ body {
 
 .hero-tag {
   display: inline-block; font-size: 12px; letter-spacing: 5px;
-  text-transform: uppercase; color: var(--gold); margin-bottom: 28px;
+  text-transform: uppercase; color: var(--neon-amber); margin-bottom: 28px;
   opacity: 0; animation: fadeUp .8s ease forwards .3s;
+  text-shadow: 0 0 20px rgba(255,159,67,.3);
 }
 .hero-tag::before, .hero-tag::after {
-  content: '—'; margin: 0 12px; opacity: .4;
+  content: ''; display: inline-block; width: 40px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--neon-amber));
+  vertical-align: middle; margin: 0 16px;
+}
+.hero-tag::after {
+  background: linear-gradient(90deg, var(--neon-amber), transparent);
 }
 
 .hero-title {
@@ -177,11 +259,12 @@ body {
 }
 .hero-title em {
   font-style: italic; color: var(--gold);
+  text-shadow: 0 0 40px rgba(201,169,110,.25);
 }
 
 .hero-sub {
   font-size: clamp(14px, 1.8vw, 18px); color: var(--text-dim);
-  max-width: 540px; margin: 0 auto 40px; font-weight: 300;
+  max-width: 580px; margin: 0 auto 40px; font-weight: 300;
   letter-spacing: 1px; line-height: 1.7;
   opacity: 0; animation: fadeUp .8s ease forwards .9s;
 }
@@ -197,13 +280,40 @@ body {
   cursor: pointer; border: none;
 }
 .btn--gold {
-  background: var(--gold); color: var(--bg-deep);
+  background: linear-gradient(135deg, var(--gold), var(--neon-amber)); color: var(--bg-deep);
+  font-weight: 600;
 }
-.btn--gold:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(201,169,110,.25); }
+.btn--gold:hover {
+  background: linear-gradient(135deg, var(--gold-light), var(--gold)); transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(185,141,75,.4), 0 0 60px rgba(255,159,67,.2);
+}
+.hero-ctas .btn.btn--gold,
+.hero-ctas .btn.btn--outline {
+  animation: smokeGlow 4s ease-in-out infinite;
+  border: 1px solid rgba(166,78,243,.2);
+}
+.hero-ctas .btn.btn--outline { animation-delay: 2s; }
+.hero-ctas .btn.btn--gold:hover,
+.hero-ctas .btn.btn--outline:hover {
+  animation: none;
+  border-color: rgba(179,34,88,.6);
+  box-shadow: 0 0 60px rgba(179,34,88,.4), 0 0 120px rgba(179,34,88,.18), 0 8px 30px rgba(179,34,88,.25);
+  transform: translateY(-2px);
+}
 .btn--outline {
-  background: transparent; border: 1px solid rgba(201,169,110,.4); color: var(--gold);
+  background: transparent; border: 1px solid rgba(185,141,75,.6); color: var(--gold-light);
 }
-.btn--outline:hover { border-color: var(--gold); background: rgba(201,169,110,.08); transform: translateY(-2px); }
+.btn--outline:hover {
+  border-color: var(--gold); background: rgba(185,141,75,.15);
+  transform: translateY(-2px); box-shadow: var(--glow-gold);
+}
+.btn--neon {
+  background: transparent; border: 1px solid var(--neon-amber); color: var(--neon-amber);
+}
+.btn--neon:hover {
+  background: var(--neon-amber); color: var(--bg-deep);
+  box-shadow: var(--glow-amber);
+}
 
 .hero-scroll {
   position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
@@ -214,7 +324,8 @@ body {
   font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--text-muted);
 }
 .scroll-line {
-  width: 1px; height: 40px; background: linear-gradient(to bottom, var(--gold), transparent);
+  width: 1px; height: 40px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
   animation: scrollPulse 2s ease infinite;
 }
 @keyframes scrollPulse {
@@ -227,74 +338,145 @@ body {
   to { opacity: 1; transform: translateY(0); }
 }
 
+/* Smoke / steam shimmer for cards */
+@keyframes smokeGlow {
+  0%, 100% {
+    box-shadow: 0 0 16px rgba(166,78,243,.1), 0 0 40px rgba(166,78,243,.05);
+    border-color: rgba(166,78,243,.12);
+  }
+  25% {
+    box-shadow: 0 0 36px rgba(166,78,243,.3), 0 0 90px rgba(130,50,220,.12), 0 0 8px rgba(200,120,255,.2);
+    border-color: rgba(166,78,243,.35);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(166,78,243,.15), 0 0 50px rgba(166,78,243,.06);
+    border-color: rgba(166,78,243,.15);
+  }
+  75% {
+    box-shadow: 0 0 44px rgba(200,120,255,.25), 0 0 100px rgba(166,78,243,.1), 0 0 12px rgba(130,50,220,.25);
+    border-color: rgba(200,120,255,.3);
+  }
+}
+
 /* === SECTION COMMON === */
 .section { padding: 120px 0; }
 .section-tag {
   font-size: 11px; letter-spacing: 5px; text-transform: uppercase;
-  color: var(--gold); margin-bottom: 16px;
+  color: var(--neon-amber); margin-bottom: 16px;
 }
 .section-title {
   font-family: var(--serif); font-weight: 300; font-size: clamp(32px, 5vw, 56px);
   line-height: 1.15; margin-bottom: 24px;
 }
 .section-divider {
-  width: 60px; height: 1px; background: var(--gold); margin-bottom: 40px;
+  width: 60px; height: 2px;
+  background: linear-gradient(90deg, var(--gold), var(--neon-amber));
+  margin-bottom: 40px;
 }
 
 /* === ABOUT === */
-.about { background: var(--bg-section); }
+.about { background: var(--bg-section); position: relative; overflow: hidden; }
+.about::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+  background: radial-gradient(ellipse at 80% 20%, rgba(185,141,75,.06), transparent 50%),
+              radial-gradient(ellipse at 20% 80%, rgba(255,159,67,.04), transparent 50%);
+  pointer-events: none;
+}
 .about-grid {
   display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  position: relative;
 }
-.about-text p {
+.about-text p:not(.section-tag) {
   color: var(--text-dim); font-size: 16px; line-height: 1.8; margin-bottom: 20px; font-weight: 300;
 }
 .about-quote {
   font-family: var(--serif); font-style: italic; font-size: 22px;
   color: var(--gold-light); line-height: 1.6; padding: 28px 0;
-  border-top: 1px solid rgba(201,169,110,.15);
-  border-bottom: 1px solid rgba(201,169,110,.15);
+  border-top: 1px solid rgba(185,141,75,.3);
+  border-bottom: 1px solid rgba(185,141,75,.3);
   margin-top: 20px;
 }
-.about-stats {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 40px;
+.about-video {
+  border-radius: 4px;
+  overflow: hidden;
+  max-height: 600px;
+  border: 1px solid rgba(166,78,243,.2);
+  animation: smokeGlow 4s ease-in-out infinite;
+  transition: border-color .4s, box-shadow .4s;
 }
-.stat {
-  text-align: center; padding: 36px 20px;
-  border: 1px solid rgba(201,169,110,.1);
-  background: rgba(201,169,110,.02);
-  transition: border-color .3s, background .3s;
+.about-video:hover {
+  animation: none;
+  border-color: rgba(179,34,88,.6);
+  box-shadow: 0 0 60px rgba(179,34,88,.4), 0 0 120px rgba(179,34,88,.18), inset 0 0 30px rgba(179,34,88,.06);
 }
-.stat:hover { border-color: rgba(201,169,110,.3); background: rgba(201,169,110,.05); }
-.stat-number {
-  font-family: var(--serif); font-size: 48px; font-weight: 300;
-  color: var(--gold); line-height: 1; margin-bottom: 8px;
+.about-video video {
+  width: 100%;
+  height: 100%;
+  max-height: 600px;
+  object-fit: cover;
+  display: block;
+  border-radius: 4px;
 }
-.stat-label {
-  font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
-  color: var(--text-dim);
+
+/* === EXPERIENCE BADGES === */
+.experience-row {
+  display: flex; gap: 20px; flex-wrap: wrap; margin-top: 40px;
+}
+.exp-badge {
+  display: flex; align-items: center; gap: 12px; padding: 14px 20px;
+  border: 1px solid rgba(185,141,75,.15);
+  background: rgba(185,141,75,.05);
+  flex: 1; min-width: 200px;
+}
+.exp-badge-icon {
+  font-size: 24px; width: 40px; text-align: center; flex-shrink: 0;
+}
+.exp-badge-text {
+  font-size: 12px; letter-spacing: 1px; text-transform: uppercase;
+  color: var(--text-dim); line-height: 1.5;
+}
+.exp-badge-text strong {
+  display: block; color: var(--text); font-weight: 500; letter-spacing: 2px;
 }
 
 /* === MENU === */
-.menu-section { background: var(--bg-deep); }
-.menu-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.menu-section { background: var(--bg-deep); position: relative; overflow: hidden; }
+.menu-section::before {
+  content: ''; position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 900px; height: 900px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(185,141,75,.06), transparent 60%);
+  pointer-events: none;
+}
+.menu-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; position: relative; }
 .menu-card {
   position: relative; overflow: hidden; aspect-ratio: 3/4;
-  display: flex; align-items: flex-end; text-decoration: none;
-  border: 1px solid rgba(201,169,110,.08);
-  transition: border-color .4s, transform .4s;
+  display: block; text-decoration: none; color: inherit; cursor: pointer;
+  border: 1px solid rgba(166,78,243,.2);
+  transition: border-color .4s, box-shadow .4s;
+  animation: smokeGlow 4s ease-in-out infinite;
 }
-.menu-card:hover { border-color: rgba(201,169,110,.3); transform: translateY(-6px); }
+.menu-card:nth-child(2) { animation-delay: 1s; }
+.menu-card:nth-child(3) { animation-delay: 2s; }
+.menu-card:nth-child(4) { animation-delay: 3s; }
+.menu-card:hover {
+  animation: none;
+  border-color: rgba(179,34,88,.6);
+  box-shadow: 0 0 60px rgba(179,34,88,.4), 0 0 120px rgba(179,34,88,.18), inset 0 0 30px rgba(179,34,88,.06);
+}
 .menu-card-bg {
   position: absolute; inset: 0;
   background-size: cover; background-position: center;
-  transition: transform .6s, filter .6s;
-  filter: brightness(.4) saturate(.8);
+  transition: transform .6s;
 }
-.menu-card:hover .menu-card-bg { transform: scale(1.08); filter: brightness(.55) saturate(1); }
+.menu-card:hover .menu-card-bg { transform: scale(1.06); }
 .menu-card-content {
-  position: relative; z-index: 2; padding: 32px; width: 100%;
-  background: linear-gradient(to top, rgba(10,10,10,.9) 20%, transparent);
+  position: absolute; bottom: 16px; left: 16px; right: 16px;
+  z-index: 2; padding: 18px 24px;
+  background: rgba(2, 27, 45, .75);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(185,141,75,.35);
 }
 .menu-card-title {
   font-family: var(--serif); font-size: 26px; font-weight: 400;
@@ -306,61 +488,119 @@ body {
 }
 .menu-card-link {
   font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
-  color: var(--gold); display: inline-flex; align-items: center; gap: 8px;
-  transition: gap .3s;
+  color: var(--neon-amber); display: inline-flex; align-items: center; gap: 8px;
+  transition: gap .3s, color .3s;
 }
-.menu-card:hover .menu-card-link { gap: 14px; }
+.menu-card:hover .menu-card-link { gap: 14px; color: var(--gold-light); }
 .menu-card-link svg { width: 14px; height: 14px; }
 
-/* Unsplash food images (free license) */
 .menu-card--dinner .menu-card-bg {
-  background: linear-gradient(135deg, #1a1208 0%, #2a1f10 50%, #0f0c08 100%);
+  background-image: url('menu/dinner/dinner.png');
 }
 .menu-card--brunch .menu-card-bg {
-  background: linear-gradient(135deg, #1a150c 0%, #2a2010 50%, #0f0d08 100%);
+  background-image: url('menu/sunday_brunch/sunday_brunch.png');
 }
 .menu-card--happy .menu-card-bg {
-  background: linear-gradient(135deg, #0c1518 0%, #102028 50%, #080f12 100%);
+  background-image: url('menu/happy_hour/happy_hour.png');
 }
 .menu-card--drinks .menu-card-bg {
-  background: linear-gradient(135deg, #180c14 0%, #281020 50%, #120810 100%);
+  background-image: url('menu/drinks/drinks.png');
 }
 
-/* Decorative pattern overlay for menu cards */
-.menu-card-bg::after {
-  content: '';
-  position: absolute; inset: 0;
-  opacity: .15;
+/* === MENU MODAL === */
+.menu-modal {
+  display: none; position: fixed; inset: 0; z-index: 9999;
+  background: rgba(0,0,0,0);
+  transition: background .4s ease;
+  overflow: hidden;
 }
-.menu-card--dinner .menu-card-bg::after {
-  background: radial-gradient(circle at 70% 30%, rgba(201,169,110,.3), transparent 60%);
-}
-.menu-card--brunch .menu-card-bg::after {
-  background: radial-gradient(circle at 30% 40%, rgba(226,201,146,.3), transparent 60%);
-}
-.menu-card--happy .menu-card-bg::after {
-  background: radial-gradient(circle at 50% 50%, rgba(110,160,201,.3), transparent 60%);
-}
-.menu-card--drinks .menu-card-bg::after {
-  background: radial-gradient(circle at 40% 60%, rgba(180,110,160,.3), transparent 60%);
+.menu-modal.open { display: block; }
+.menu-modal.visible { background: rgba(0,0,0,.92); }
+
+/* Fly-out ghost (card snapshot that animates into modal) */
+.menu-modal-ghost {
+  position: fixed; overflow: hidden; pointer-events: none;
+  background-size: cover; background-position: center;
+  transition: top .45s cubic-bezier(.4,0,.2,1), left .45s cubic-bezier(.4,0,.2,1),
+              width .45s cubic-bezier(.4,0,.2,1), height .45s cubic-bezier(.4,0,.2,1),
+              opacity .35s ease, border-radius .45s ease;
+  z-index: 10001;
 }
 
-/* Icon in card */
-.menu-card-icon {
-  font-size: 48px; margin-bottom: 12px; display: block;
-  filter: grayscale(.3);
+/* Scrollable PDF container */
+.menu-modal-body {
+  position: fixed; inset: 0;
+  overflow-y: auto; overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  display: flex; flex-direction: column; align-items: center;
+  padding: 40px 0;
+  opacity: 0; transition: opacity .35s ease .25s;
+  z-index: 10000;
+  touch-action: pan-y pinch-zoom;
 }
+.menu-modal.visible .menu-modal-body { opacity: 1; }
+.menu-modal-body canvas {
+  display: block; max-width: 90vw; margin: 0 auto 8px;
+  transform-origin: top center;
+  box-shadow: 0 4px 30px rgba(0,0,0,.5);
+  pointer-events: none;
+}
+
+.menu-modal-close {
+  position: fixed; top: 20px; right: 24px; z-index: 10002;
+  background: rgba(2,27,45,.75); border: 1px solid rgba(185,141,75,.4);
+  color: var(--gold-light); width: 44px; height: 44px;
+  font-size: 24px; cursor: pointer; display: none;
+  align-items: center; justify-content: center;
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  transition: background .3s, border-color .3s;
+  border-radius: 0;
+}
+.menu-modal-close:hover { background: rgba(185,141,75,.2); border-color: var(--gold); }
+.menu-modal.visible .menu-modal-close { display: flex; }
+
+.menu-modal-reserve {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 10002;
+  height: 44px; padding: 0 28px;
+  font-size: 12px; letter-spacing: 3px; text-transform: uppercase; font-weight: 600;
+  font-family: var(--sans); color: var(--bg-deep);
+  background: linear-gradient(135deg, var(--gold), var(--neon-amber));
+  border: 1px solid rgba(166,78,243,.2);
+  cursor: pointer;
+  display: none; transition: all .35s;
+  animation: smokeGlow 4s ease-in-out infinite;
+}
+.menu-modal-reserve:hover {
+  animation: none;
+  border-color: rgba(179,34,88,.6);
+  box-shadow: 0 0 60px rgba(179,34,88,.4), 0 0 120px rgba(179,34,88,.18), 0 8px 30px rgba(179,34,88,.25);
+  background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  transform: translateX(-50%) translateY(-2px);
+}
+.menu-modal.visible .menu-modal-reserve { display: block; }
+
 
 /* === SPACES === */
-.spaces { background: var(--bg-section); }
+.spaces { background: var(--bg-section); position: relative; overflow: hidden; }
+.spaces::before {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(185,141,75,.3), transparent);
+}
 .spaces-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 .space-card {
   position: relative; overflow: hidden; aspect-ratio: 4/5;
-  border: 1px solid rgba(201,169,110,.08);
-  transition: border-color .4s;
+  border: 1px solid rgba(166,78,243,.2);
+  transition: border-color .4s, box-shadow .4s;
   display: block; text-decoration: none; color: inherit; cursor: pointer;
+  animation: smokeGlow 4s ease-in-out infinite;
 }
-.space-card:hover { border-color: rgba(201,169,110,.25); }
+.space-card:nth-child(2) { animation-delay: 1.3s; }
+.space-card:nth-child(3) { animation-delay: 2.6s; }
+.space-card:hover {
+  animation: none;
+  border-color: rgba(179,34,88,.6);
+  box-shadow: 0 0 60px rgba(179,34,88,.4), 0 0 120px rgba(179,34,88,.18), inset 0 0 30px rgba(179,34,88,.06);
+}
 .space-card-bg {
   position: absolute; inset: 0;
   background-size: cover; background-position: center;
@@ -372,20 +612,19 @@ body {
   background-image: url('spases/outdoor_terrace/outdoor_terrace.png');
 }
 .space-card-bg.space-card--living {
-  background-image: url('spases/the_living_room/exclusive_dining.png');
+  background-image: url('spases/the_living_room/the_living_room.png');
 }
 .space-card-bg.space-card--exclusive {
-  background-image: url('spases/exclusive_dining/ChatGPT%20Image%20Feb%2011%2C%202026%2C%2009_22_18%20AM.png');
+  background-image: url('spases/exclusive_dining/exclusive_dining.png');
 }
 
 .space-card-content {
   position: absolute; bottom: 16px; left: 16px; right: 16px;
-  width: fit-content;
   padding: 18px 24px;
-  background: rgba(10, 10, 10, .65);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-  border: 1px solid var(--gold);
+  background: rgba(2, 27, 45, .75);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(185,141,75,.35);
   z-index: 2;
 }
 .space-card-title {
@@ -398,56 +637,170 @@ body {
 .space-card-cap {
   display: inline-block; margin-top: 12px; padding: 4px 12px;
   font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
-  border: 1px solid rgba(201,169,110,.2); color: var(--gold);
+  border: 1px solid rgba(185,141,75,.35); color: var(--gold-light);
 }
+
+.space-modal {
+  display: none; position: fixed; inset: 0; z-index: 9999;
+  background: rgba(0,0,0,0); backdrop-filter: blur(0px); -webkit-backdrop-filter: blur(0px);
+  justify-content: center; align-items: center;
+  transition: background .4s ease, backdrop-filter .4s ease, -webkit-backdrop-filter .4s ease;
+  overflow: hidden;
+}
+.space-modal.open { display: flex; }
+.space-modal.visible { background: rgba(0,0,0,.9); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.space-modal-img {
+  position: fixed;
+  box-shadow: 0 0 60px rgba(0,0,0,.6);
+  transition: top .45s cubic-bezier(.4,0,.2,1), left .45s cubic-bezier(.4,0,.2,1),
+              width .45s cubic-bezier(.4,0,.2,1), height .45s cubic-bezier(.4,0,.2,1),
+              opacity .3s ease;
+  object-fit: cover;
+  touch-action: none;
+  user-select: none; -webkit-user-select: none;
+}
+.space-modal-img.zoomed {
+  transition: none;
+  cursor: grab;
+}
+.space-modal-img.dragging { cursor: grabbing; }
+.space-modal-close {
+  position: fixed; top: 20px; right: 24px; z-index: 10000;
+  background: rgba(2,27,45,.75); border: 1px solid rgba(185,141,75,.4);
+  color: var(--gold-light); width: 44px; height: 44px;
+  font-size: 24px; cursor: pointer; display: none;
+  align-items: center; justify-content: center;
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  transition: background .3s, border-color .3s;
+  border-radius: 0;
+}
+.space-modal-close:hover { background: rgba(185,141,75,.2); border-color: var(--gold); }
+.space-modal.visible .space-modal-close { display: flex; }
 
 /* === EVENTS CTA === */
 .events-cta {
-  position: relative; padding: 100px 0; text-align: center;
+  position: relative; padding: 120px 0;
   overflow: hidden;
-  background: linear-gradient(135deg, rgba(201,169,110,.08) 0%, rgba(201,169,110,.02) 100%);
-  border-top: 1px solid rgba(201,169,110,.1);
-  border-bottom: 1px solid rgba(201,169,110,.1);
+  background: linear-gradient(135deg, rgba(185,141,75,.08) 0%, rgba(255,159,67,.05) 50%, rgba(255,92,170,.04) 100%);
+  border-top: 1px solid rgba(185,141,75,.2);
+  border-bottom: 1px solid rgba(185,141,75,.2);
 }
 .events-cta::before {
   content: ''; position: absolute; top: -50%; left: -50%;
   width: 200%; height: 200%;
-  background: radial-gradient(circle at center, rgba(201,169,110,.04), transparent 40%);
-  animation: rotateSlow 30s linear infinite;
+  background: radial-gradient(circle at center, rgba(185,141,75,.06), transparent 35%),
+              radial-gradient(circle at 30% 70%, rgba(255,159,67,.04), transparent 35%);
+  animation: rotateSlow 40s linear infinite;
 }
 @keyframes rotateSlow { to { transform: rotate(360deg); } }
 
+.events-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  position: relative;
+}
 .events-cta .section-tag,
 .events-cta .section-title,
 .events-cta p,
 .events-cta .btn { position: relative; z-index: 2; }
-.events-cta p {
-  color: var(--text-dim); max-width: 500px; margin: 0 auto 36px;
+.events-cta p:not(.section-tag) {
+  color: var(--text-dim); max-width: 560px; margin: 0 0 36px;
   font-size: 16px; line-height: 1.8; font-weight: 300;
 }
+.events-video {
+  border-radius: 4px;
+  overflow: hidden;
+  max-height: 600px;
+  border: 1px solid rgba(166,78,243,.2);
+  animation: smokeGlow 4s ease-in-out infinite;
+  transition: border-color .4s, box-shadow .4s;
+}
+.events-video:hover {
+  animation: none;
+  border-color: rgba(179,34,88,.6);
+  box-shadow: 0 0 60px rgba(179,34,88,.4), 0 0 120px rgba(179,34,88,.18), inset 0 0 30px rgba(179,34,88,.06);
+}
+.events-video video {
+  width: 100%;
+  height: 100%;
+  max-height: 600px;
+  object-fit: cover;
+  display: block;
+  border-radius: 4px;
+}
 
-/* Urgency badge */
 .urgency {
   display: inline-block; padding: 8px 20px; margin-bottom: 28px;
   font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
-  color: var(--gold); border: 1px solid rgba(201,169,110,.25);
-  background: rgba(201,169,110,.06);
+  color: var(--neon-amber); border: 1px solid rgba(255,159,67,.4);
+  background: rgba(255,159,67,.1);
   animation: urgencyPulse 3s ease infinite;
 }
 @keyframes urgencyPulse {
-  0%, 100% { border-color: rgba(201,169,110,.25); }
-  50% { border-color: rgba(201,169,110,.5); }
+  0%, 100% { border-color: rgba(255,159,67,.4); box-shadow: none; }
+  50% { border-color: rgba(255,159,67,.7); box-shadow: 0 0 20px rgba(255,159,67,.15); }
 }
 
+/* === NIGHTLIFE STRIP === */
+/* === ACTIVITIES === */
+.activities { background: var(--bg-deep); position: relative; overflow: hidden; }
+.activities::before {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(185,141,75,.3), transparent);
+}
+.activities-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.activity-card {
+  position: relative; overflow: hidden; aspect-ratio: 3/4;
+  display: block; text-decoration: none; color: inherit;
+  border: 1px solid rgba(166,78,243,.2);
+  transition: border-color .4s, box-shadow .4s;
+  animation: smokeGlow 4s ease-in-out infinite;
+}
+.activity-card:nth-child(2) { animation-delay: 1s; }
+.activity-card:nth-child(3) { animation-delay: 2s; }
+.activity-card:nth-child(4) { animation-delay: 3s; }
+.activity-card:hover {
+  animation: none;
+  border-color: rgba(179,34,88,.6);
+  box-shadow: 0 0 60px rgba(179,34,88,.4), 0 0 120px rgba(179,34,88,.18), inset 0 0 30px rgba(179,34,88,.06);
+}
+.activity-card-bg {
+  position: absolute; inset: 0;
+  background-size: cover; background-position: center;
+  transition: transform .6s;
+}
+.activity-card:hover .activity-card-bg { transform: scale(1.06); }
+.activity-card-content {
+  position: absolute; bottom: 16px; left: 16px; right: 16px;
+  z-index: 2; padding: 18px 24px;
+  background: rgba(2, 27, 45, .75);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(185,141,75,.35);
+}
+.activity-card-title {
+  font-family: var(--serif); font-size: 26px; font-weight: 400;
+  color: var(--text); margin-bottom: 8px; white-space: nowrap;
+}
+.activity-card-desc {
+  font-size: 13px; color: var(--text-dim); line-height: 1.5;
+}
+.activity-card--djs .activity-card-bg { background-image: url('activities/Live DJs.png'); }
+.activity-card--cocktails .activity-card-bg { background-image: url('activities/Craft Cocktails.png'); }
+.activity-card--views .activity-card-bg { background-image: url('activities/Waterfront Views.png'); }
+.activity-card--late .activity-card-bg { background-image: url('activities/Open Late.png'); }
+
 /* === REVIEWS === */
-.reviews { background: var(--bg-deep); }
+.reviews { background: var(--bg-deep); position: relative; }
 .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 .review-card {
-  padding: 36px; border: 1px solid rgba(201,169,110,.08);
-  background: rgba(201,169,110,.02);
-  transition: border-color .3s;
+  padding: 36px; border: 1px solid rgba(185,141,75,.1);
+  background: rgba(185,141,75,.04);
+  transition: border-color .3s, box-shadow .3s;
 }
-.review-card:hover { border-color: rgba(201,169,110,.2); }
+.review-card:hover {
+  border-color: rgba(185,141,75,.3);
+  box-shadow: 0 0 30px rgba(185,141,75,.08);
+}
 .review-stars { color: var(--gold); font-size: 14px; letter-spacing: 4px; margin-bottom: 16px; }
 .review-text {
   font-family: var(--serif); font-style: italic; font-size: 17px;
@@ -456,11 +809,17 @@ body {
 .review-author {
   font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted);
 }
-.review-source { color: var(--gold); font-weight: 500; }
+.review-source { color: var(--neon-amber); font-weight: 500; }
 
 /* === CONTACT === */
-.contact { background: var(--bg-section); }
-.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; }
+.contact { background: var(--bg-section); position: relative; overflow: hidden; }
+.contact::before {
+  content: ''; position: absolute; top: 0; right: 0;
+  width: 500px; height: 500px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(185,141,75,.06), transparent 60%);
+  filter: blur(60px); pointer-events: none;
+}
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; position: relative; }
 .contact-info h3 {
   font-family: var(--serif); font-size: 20px; font-weight: 400;
   margin-bottom: 16px; margin-top: 32px;
@@ -477,6 +836,25 @@ body {
 }
 .contact-info .clickable svg { width: 16px; height: 16px; color: var(--gold); flex-shrink: 0; }
 
+.contact-details-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 24px 40px;
+  margin-top: 24px;
+}
+.contact-detail-item { display: flex; gap: 12px; align-items: flex-start; }
+.contact-detail-icon {
+  width: 20px; height: 20px; color: var(--gold); flex-shrink: 0; margin-top: 2px;
+}
+.contact-detail-item h4 {
+  font-family: var(--serif); font-size: 16px; font-weight: 400;
+  color: var(--text); margin: 0 0 4px;
+}
+.contact-detail-item p,
+.contact-detail-item a {
+  color: var(--text-dim); font-size: 14px; line-height: 1.6;
+  text-decoration: none; margin: 0; transition: color .3s;
+}
+.contact-detail-item a:hover { color: var(--gold); }
+
 .hours-grid {
   display: grid; grid-template-columns: auto auto; gap: 4px 24px;
   margin-top: 8px;
@@ -487,10 +865,13 @@ body {
 .socials { display: flex; gap: 16px; margin-top: 20px; }
 .social-link {
   width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;
-  border: 1px solid rgba(201,169,110,.15); color: var(--gold);
-  transition: background .3s, border-color .3s;
+  border: 1px solid rgba(185,141,75,.25); color: var(--gold);
+  transition: all .3s;
 }
-.social-link:hover { background: rgba(201,169,110,.1); border-color: var(--gold); }
+.social-link:hover {
+  background: rgba(185,141,75,.15); border-color: var(--gold);
+  box-shadow: 0 0 20px rgba(185,141,75,.2);
+}
 .social-link svg { width: 18px; height: 18px; }
 
 /* Reservation form */
@@ -509,29 +890,38 @@ body {
   color: var(--text-muted);
 }
 .form-input {
-  background: rgba(255,255,255,.04); border: 1px solid rgba(201,169,110,.12);
+  background: rgba(10,37,64,.6); border: 1px solid rgba(185,141,75,.2);
   color: var(--text); padding: 14px 16px; font-family: var(--sans);
-  font-size: 14px; transition: border-color .3s; outline: none;
+  font-size: 14px; transition: border-color .3s, box-shadow .3s; outline: none;
 }
-.form-input:focus { border-color: var(--gold); }
-@keyframes blinkRed {
-  0%, 100% { border-color: rgba(201,169,110,.12); }
-  25%, 75% { border-color: #e74c3c; }
+.form-input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 12px rgba(185,141,75,.15);
 }
-.form-input.input-error { animation: blinkRed .5s ease; }
+@keyframes shakeField {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+.form-input.input-error {
+  border-color: #e74c3c !important;
+  box-shadow: 0 0 12px rgba(231,76,60,.3);
+  animation: shakeField .4s ease;
+}
+.form-input.input-error::placeholder { color: rgba(231,76,60,.6); }
 .form-input::placeholder { color: var(--text-muted); }
 select.form-input { cursor: pointer; appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23A09888' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239A94A8' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
   background-repeat: no-repeat; background-position: right 14px center;
 }
-option { background: #1a1a1a; }
+option { background: #0A2540; }
 
 /* Date Picker */
 .datepicker {
   display: none; position: absolute; top: calc(100% + 6px); left: 0; z-index: 100;
-  background: #141414; border: 1px solid rgba(201,169,110,.25);
+  background: #0A2540; border: 1px solid rgba(185,141,75,.35);
   border-radius: 4px; padding: 16px; min-width: 280px;
-  box-shadow: 0 12px 40px rgba(0,0,0,.6);
+  box-shadow: 0 12px 40px rgba(0,0,0,.5), 0 0 30px rgba(185,141,75,.08);
   font-family: var(--sans);
 }
 .datepicker.open { display: block; animation: dpFadeIn .2s ease; }
@@ -545,12 +935,12 @@ option { background: #1a1a1a; }
   letter-spacing: 1px;
 }
 .dp-nav {
-  background: none; border: 1px solid rgba(201,169,110,.2); color: var(--gold);
+  background: none; border: 1px solid rgba(185,141,75,.3); color: var(--gold);
   width: 30px; height: 30px; cursor: pointer; font-size: 16px;
   display: flex; align-items: center; justify-content: center;
   border-radius: 3px; transition: background .2s, border-color .2s;
 }
-.dp-nav:hover { background: rgba(201,169,110,.1); border-color: var(--gold); }
+.dp-nav:hover { background: rgba(185,141,75,.15); border-color: var(--gold); }
 .dp-weekdays {
   display: grid; grid-template-columns: repeat(7, 1fr); text-align: center;
   margin-bottom: 6px;
@@ -570,22 +960,110 @@ option { background: #1a1a1a; }
   transition: background .15s, color .15s; margin: 0 auto;
 }
 .dp-day:hover:not(.dp-disabled):not(.dp-empty) {
-  background: rgba(201,169,110,.15); color: var(--gold-light);
+  background: rgba(185,141,75,.2); color: var(--gold-light);
 }
 .dp-day.dp-today {
   border: 1px solid var(--gold); color: var(--gold);
 }
 .dp-day.dp-selected {
-  background: var(--gold); color: #0A0A0A; font-weight: 600;
+  background: var(--gold); color: var(--bg-deep); font-weight: 600;
 }
 .dp-day.dp-disabled {
-  color: rgba(107,98,89,.3); cursor: default;
+  color: rgba(92,87,107,.3); cursor: default;
 }
 .dp-day.dp-empty { cursor: default; }
 
 .btn-submit {
   width: 100%; margin-top: 8px; text-align: center;
   padding: 18px; font-family: var(--sans);
+}
+.btn-submit.btn-inactive {
+  opacity: .35; cursor: pointer;
+}
+.btn-submit.btn-inactive:hover {
+  background: linear-gradient(135deg, var(--gold), var(--neon-amber));
+  transform: none; box-shadow: none;
+}
+
+/* Reserve Modal */
+/* Private Events Modal */
+.private-modal {
+  display: none; position: fixed; inset: 0; z-index: 9998;
+  background: rgba(0,0,0,0);
+  transition: background .4s ease;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.private-modal.open { display: flex; align-items: center; justify-content: center; }
+.private-modal.visible { background: rgba(2,27,45,.95); }
+.private-modal-inner {
+  max-width: 1100px; width: 90%; padding: 60px 0;
+  opacity: 0; transform: translateY(30px);
+  transition: opacity .4s ease .1s, transform .4s ease .1s;
+}
+.private-modal.visible .private-modal-inner { opacity: 1; transform: translateY(0); }
+.private-modal-close {
+  position: fixed; top: 24px; right: 28px;
+  background: rgba(185,141,75,.12); border: 1px solid rgba(185,141,75,.3);
+  color: var(--gold); font-size: 28px; width: 44px; height: 44px;
+  display: none; align-items: center; justify-content: center;
+  cursor: pointer; z-index: 10; transition: background .3s, border-color .3s;
+}
+.private-modal-close:hover { background: rgba(185,141,75,.2); border-color: var(--gold); }
+.private-modal.visible .private-modal-close { display: flex; }
+.private-modal-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+}
+.private-modal-video {
+  border-radius: 4px; overflow: hidden; max-height: 600px; border: 1px solid rgba(166,78,243,.2);
+  animation: smokeGlow 4s ease-in-out infinite;
+}
+.private-modal-video video {
+  width: 100%; height: 100%; max-height: 600px; object-fit: cover; display: block; border-radius: 4px;
+}
+.private-modal-text .section-tag { margin-bottom: 8px; }
+.private-modal-text .section-title { margin-bottom: 20px; }
+.private-modal-text p {
+  color: var(--text-dim); font-size: 16px; line-height: 1.8; font-weight: 300; margin-bottom: 24px;
+}
+.private-modal-text .urgency { margin-bottom: 28px; }
+@media (max-width: 768px) {
+  .private-modal-inner { width: 92%; padding: 40px 0; }
+  .private-modal-grid { grid-template-columns: 1fr; gap: 32px; }
+}
+
+.reserve-modal {
+  display: none; position: fixed; inset: 0; z-index: 9998;
+  background: rgba(0,0,0,0);
+  transition: background .4s ease;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.reserve-modal.open { display: flex; align-items: center; justify-content: center; }
+.reserve-modal.visible { background: rgba(0,0,0,.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.reserve-modal-box {
+  position: relative;
+  width: 90%; max-width: 520px;
+  background: var(--bg-card);
+  border: 1px solid rgba(166,78,243,.2);
+  padding: 48px 40px 40px;
+  opacity: 0; transform: translateY(30px) scale(.97);
+  transition: opacity .4s ease .15s, transform .4s ease .15s;
+  box-shadow: 0 24px 80px rgba(0,0,0,.6), 0 0 40px rgba(185,141,75,.08);
+}
+.reserve-modal.visible .reserve-modal-box { opacity: 1; transform: translateY(0) scale(1); animation: smokeGlow 4s ease-in-out infinite; }
+.reserve-modal-close {
+  position: absolute; top: 16px; right: 16px;
+  background: rgba(2,27,45,.75); border: 1px solid rgba(185,141,75,.4);
+  color: var(--gold-light); width: 40px; height: 40px;
+  font-size: 22px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background .3s, border-color .3s;
+}
+.reserve-modal-close:hover { background: rgba(185,141,75,.2); border-color: var(--gold); }
+@media (max-width: 600px) {
+  .reserve-modal-box { padding: 40px 20px 28px; width: 95%; }
+  .reserve-modal-box .form-row { grid-template-columns: 1fr; }
 }
 
 /* Toast */
@@ -594,14 +1072,15 @@ option { background: #1a1a1a; }
   padding: 20px 28px; background: var(--bg-card); border: 1px solid var(--gold);
   color: var(--text); font-size: 14px; display: flex; align-items: center; gap: 12px;
   transform: translateY(120%); opacity: 0; transition: all .4s ease;
-  box-shadow: 0 12px 40px rgba(0,0,0,.5);
+  box-shadow: 0 12px 40px rgba(0,0,0,.4), 0 0 20px rgba(185,141,75,.15);
 }
 .toast.show { transform: translateY(0); opacity: 1; }
 .toast-icon { color: var(--gold); font-size: 20px; }
 
 /* === FOOTER === */
 .footer {
-  padding: 32px 0; border-top: 1px solid rgba(201,169,110,.08);
+  padding: 32px 0;
+  border-top: 1px solid rgba(185,141,75,.15);
   text-align: center;
 }
 .footer p {
@@ -626,10 +1105,13 @@ option { background: #1a1a1a; }
 /* === RESPONSIVE === */
 @media (max-width: 1024px) {
   .about-grid { grid-template-columns: 1fr; gap: 48px; }
+  .events-grid { grid-template-columns: 1fr; gap: 48px; }
   .menu-grid { grid-template-columns: 1fr 1fr; }
   .spaces-grid { grid-template-columns: 1fr 1fr; }
   .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+  .contact-details-grid { grid-template-columns: 1fr; gap: 20px; }
   .reviews-grid { grid-template-columns: 1fr 1fr; }
+  .activities-grid { grid-template-columns: 1fr 1fr; }
 }
 
 @media (max-width: 768px) {
@@ -641,17 +1123,49 @@ option { background: #1a1a1a; }
   .spaces-grid { grid-template-columns: 1fr; max-width: 400px; margin: 0 auto; }
   .reviews-grid { grid-template-columns: 1fr; }
   .form-row { grid-template-columns: 1fr; }
-  .about-stats { grid-template-columns: 1fr 1fr; gap: 16px; }
-  .hero-circle--1 { width: 350px; height: 350px; }
-  .hero-circle--2 { width: 260px; height: 260px; }
-  .hero-circle--3 { width: 170px; height: 170px; }
+  .activities-grid { grid-template-columns: 1fr; max-width: 400px; margin: 0 auto; }
+  .activity-card { aspect-ratio: 4/3; }
+  .hero-ring--1 { width: 300px; height: 300px; }
+  .hero-ring--2 { width: 200px; height: 200px; }
+  .experience-row { flex-direction: column; }
 }
 
 @media (max-width: 480px) {
-  .about-stats { grid-template-columns: 1fr; }
-  .stat { padding: 24px 16px; }
   .hero-ctas { flex-direction: column; align-items: center; }
   .btn { width: 100%; max-width: 280px; text-align: center; }
+}
+/* === EXPLORE MENU MODAL === */
+.explore-menu-modal {
+  display: none; position: fixed; inset: 0; z-index: 9998;
+  background: rgba(0,0,0,0);
+  transition: background .4s ease;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.explore-menu-modal.open { display: flex; align-items: center; justify-content: center; }
+.explore-menu-modal.visible { background: rgba(2,27,45,.95); }
+.explore-menu-modal-inner {
+  max-width: 1100px; width: 90%; padding: 60px 0;
+  opacity: 0; transform: translateY(30px);
+  transition: opacity .4s ease .1s, transform .4s ease .1s;
+}
+.explore-menu-modal.visible .explore-menu-modal-inner {
+  opacity: 1; transform: translateY(0);
+}
+.explore-menu-modal-close {
+  position: fixed; top: 24px; right: 28px;
+  background: rgba(185,141,75,.12); border: 1px solid rgba(185,141,75,.3);
+  color: var(--gold); font-size: 28px; width: 44px; height: 44px;
+  display: none; align-items: center; justify-content: center;
+  cursor: pointer; z-index: 10; transition: background .3s, border-color .3s;
+}
+.explore-menu-modal-close:hover { background: rgba(185,141,75,.2); border-color: var(--gold); }
+.explore-menu-modal.visible .explore-menu-modal-close { display: flex; }
+.explore-menu-modal .menu-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+
+@media (max-width: 768px) {
+  .explore-menu-modal .menu-grid { grid-template-columns: 1fr; max-width: 400px; margin: 0 auto; }
+  .explore-menu-modal .menu-card { aspect-ratio: 4/3; }
 }
 </style>
 </head>
@@ -668,7 +1182,8 @@ option { background: #1a1a1a; }
       <li><a href="#reviews">Reviews</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-    <a href="#reserve" class="nav-cta">Reserve a Table</a>
+    <a href="#events" class="nav-cta nav-cta--gold" onclick="openPrivateModal(event)">Book a Private Event</a>
+    <a href="#reserve" class="nav-cta" onclick="openReserveModal(event)">Reserve a Table</a>
     <button class="hamburger" id="hamburger" aria-label="Menu">
       <span></span><span></span><span></span>
     </button>
@@ -682,14 +1197,30 @@ option { background: #1a1a1a; }
   <a href="#spaces" onclick="closeMobile()">Spaces</a>
   <a href="#reviews" onclick="closeMobile()">Reviews</a>
   <a href="#contact" onclick="closeMobile()">Contact</a>
-  <a href="#reserve" onclick="closeMobile()" style="color: var(--gold);">Reserve a Table</a>
+  <a href="#events" onclick="closeMobile(); openPrivateModal(event);" style="color: var(--gold);">Book a Private Event</a>
+  <a href="#reserve" onclick="closeMobile(); openReserveModal(event);" style="color: var(--gold);">Reserve a Table</a>
 </div>
 
 <!-- HERO -->
 <section class="hero" id="hero">
-  <div class="hero-circle hero-circle--1"></div>
-  <div class="hero-circle hero-circle--2"></div>
-  <div class="hero-circle hero-circle--3"></div>
+  <video class="hero-video" autoplay muted loop playsinline src="file.mp4"></video>
+  <!-- Light beams -->
+  <div class="hero-beam hero-beam--1"></div>
+  <div class="hero-beam hero-beam--2"></div>
+  <div class="hero-beam hero-beam--3"></div>
+  <div class="hero-beam hero-beam--4"></div>
+
+  <!-- Ambient glow -->
+  <div class="hero-glow hero-glow--1"></div>
+  <div class="hero-glow hero-glow--2"></div>
+  <div class="hero-glow hero-glow--3"></div>
+
+  <!-- Rings -->
+  <div class="hero-ring hero-ring--1"></div>
+  <div class="hero-ring hero-ring--2"></div>
+
+  <!-- Particles -->
+  <div class="hero-particle"></div>
   <div class="hero-particle"></div>
   <div class="hero-particle"></div>
   <div class="hero-particle"></div>
@@ -697,12 +1228,12 @@ option { background: #1a1a1a; }
   <div class="hero-particle"></div>
 
   <div class="hero-content">
-    <span class="hero-tag">North Miami Beach</span>
-    <h1 class="hero-title">Mediterranean &<br><em>Asian</em> Waterfront Dining</h1>
-    <p class="hero-sub">Signature cuisine, waterfront terrace &amp; live entertainment — Friday through Sunday on the shores of North Miami Beach.</p>
+    <span class="hero-tag">Waterfront Dining & Nightlife</span>
+    <h1 class="hero-title">Dine. Lounge.<br><em>Experience the Night.</em></h1>
+    <p class="hero-sub">Premium Mediterranean cuisine meets Miami nightlife. Waterfront terrace, craft cocktails, live entertainment &amp; late-night energy until 2 AM.</p>
     <div class="hero-ctas">
-      <a href="#reserve" class="btn btn--gold">Reserve a Table</a>
-      <a href="#menu" class="btn btn--outline">Explore the Menu</a>
+      <a href="#reserve" class="btn btn--gold" onclick="openReserveModal(event)">Reserve a Table</a>
+      <a href="#menu" class="btn btn--outline" onclick="openExploreMenuModal(event)">Explore the Menu</a>
     </div>
   </div>
 
@@ -715,31 +1246,51 @@ option { background: #1a1a1a; }
 <!-- ABOUT -->
 <section class="section about" id="about">
   <div class="container">
+    <div style="text-align:center; margin-bottom:60px;" class="reveal">
+      <p class="section-tag">Our Story</p>
+      <h2 class="section-title">Where Fine Dining Meets <em style="font-family:var(--serif);font-style:italic;color:var(--gold);">the Night</em></h2>
+      <div class="section-divider" style="margin: 24px auto 0;"></div>
+    </div>
     <div class="about-grid">
       <div class="about-text reveal">
-        <p class="section-tag">Our Story</p>
-        <h2 class="section-title">Where the Riviera Meets Miami</h2>
-        <div class="section-divider"></div>
-        <p>LIQUE Miami is a waterfront dining destination that captures the glamour of the South of France with unmistakable Miami energy. Nestled in North Miami Beach, the restaurant offers Mediterranean-Asian cuisine, signature oyster specials, and a chef-curated menu designed to pair with an extensive wine and champagne selection.</p>
-        <p>From the lushly landscaped garden terrace to the intimate indoor lounge, every detail evokes the ambiance of a chic beach club — refined yet effortlessly relaxed.</p>
-        <blockquote class="about-quote">"A place where every evening feels like a celebration and every dish tells a story of two coasts."</blockquote>
+        <p>LIQUE Miami is a premium waterfront restaurant and lounge where Mediterranean cuisine unfolds into an unforgettable nightlife experience. Nestled on the shores of North Miami Beach, we blend world-class dining with the electric energy of a late-night lounge.</p>
+        <p>From sunset dinners on our open-air terrace to curated cocktails under the Miami skyline, every evening at LIQUE is a journey — from the first course to the last beat. Refined Mediterranean plates, artistic presentation, and a bar that sets the stage for an evening that never ends too soon.</p>
+        <p>Inspired by the Mediterranean coast — where long dinners flow naturally into evenings filled with music and connection. Candlelight reflecting off the bay, freshly grilled seafood on the ocean breeze, and a soundtrack that shifts from ambient jazz to pulsing house beats as the night evolves.</p>
+        <blockquote class="about-quote">"Where the night begins with a perfect plate and ends with an unforgettable vibe."</blockquote>
       </div>
-      <div class="about-stats reveal reveal-delay-2">
-        <div class="stat">
-          <div class="stat-number">160</div>
-          <div class="stat-label">Guests Capacity</div>
+      <div class="about-video reveal reveal-delay-2">
+        <video autoplay muted loop playsinline>
+          <source src="about/about.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+    <div class="activities-grid" style="margin-top:60px;">
+      <div class="activity-card activity-card--djs reveal reveal-delay-1">
+        <div class="activity-card-bg"></div>
+        <div class="activity-card-content">
+          <h3 class="activity-card-title">Live DJs</h3>
+          <p class="activity-card-desc">Top Miami DJs every Friday & Saturday — deep house, lounge beats, live energy.</p>
         </div>
-        <div class="stat">
-          <div class="stat-number">2</div>
-          <div class="stat-label">Unique Spaces</div>
+      </div>
+      <div class="activity-card activity-card--cocktails reveal reveal-delay-2">
+        <div class="activity-card-bg"></div>
+        <div class="activity-card-content">
+          <h3 class="activity-card-title">Craft Cocktails</h3>
+          <p class="activity-card-desc">Signature mixes by our mixologists, premium spirits & champagne by the bottle.</p>
         </div>
-        <div class="stat">
-          <div class="stat-number">Sun</div>
-          <div class="stat-label">Signature Brunch</div>
+      </div>
+      <div class="activity-card activity-card--views reveal reveal-delay-3">
+        <div class="activity-card-bg"></div>
+        <div class="activity-card-content">
+          <h3 class="activity-card-title">Bay Views</h3>
+          <p class="activity-card-desc">Panoramic bay views and Miami skyline — the perfect setting for any evening.</p>
         </div>
-        <div class="stat">
-          <div class="stat-number">Live</div>
-          <div class="stat-label">Friday Entertainment</div>
+      </div>
+      <div class="activity-card activity-card--late reveal reveal-delay-4">
+        <div class="activity-card-bg"></div>
+        <div class="activity-card-content">
+          <h3 class="activity-card-title">Open Late</h3>
+          <p class="activity-card-desc">The night doesn't end early — we keep the vibe going until 2 AM on weekends.</p>
         </div>
       </div>
     </div>
@@ -755,42 +1306,38 @@ option { background: #1a1a1a; }
       <div class="section-divider" style="margin: 24px auto 0;"></div>
     </div>
     <div class="menu-grid">
-      <a href="menu/dinner/dinner.pdf" target="_blank" rel="noopener" class="menu-card menu-card--dinner reveal reveal-delay-1">
+      <div class="menu-card menu-card--dinner reveal reveal-delay-1" data-menu-pdf="menu/dinner/dinner.pdf">
         <div class="menu-card-bg"></div>
         <div class="menu-card-content">
-          <span class="menu-card-icon">🍽</span>
           <h3 class="menu-card-title">Dinner</h3>
-          <p class="menu-card-desc">Mediterranean-Asian fusion — oysters, seafood, chef-curated plates.</p>
+          <p class="menu-card-desc">Refined Mediterranean cuisine — seafood, signature plates, chef's artistry.</p>
           <span class="menu-card-link">View Menu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
         </div>
-      </a>
-      <a href="menu/sunday_brunch/sunday_brunch.pdf" target="_blank" rel="noopener" class="menu-card menu-card--brunch reveal reveal-delay-2">
+      </div>
+      <div class="menu-card menu-card--brunch reveal reveal-delay-2" data-menu-pdf="menu/sunday_brunch/sunday_brunch.pdf">
         <div class="menu-card-bg"></div>
         <div class="menu-card-content">
-          <span class="menu-card-icon">🥂</span>
           <h3 class="menu-card-title">Sunday Brunch</h3>
-          <p class="menu-card-desc">12 pm – 4 pm every Sunday. Signature cocktails & brunch favorites.</p>
+          <p class="menu-card-desc">12 pm &#8211; 4 pm every Sunday. Signature cocktails & brunch favorites.</p>
           <span class="menu-card-link">View Menu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
         </div>
-      </a>
-      <a href="menu/happy_hour/happy_hour.pdf" target="_blank" rel="noopener" class="menu-card menu-card--happy reveal reveal-delay-3">
+      </div>
+      <div class="menu-card menu-card--happy reveal reveal-delay-3" data-menu-pdf="menu/happy_hour/happy_hour.pdf">
         <div class="menu-card-bg"></div>
         <div class="menu-card-content">
-          <span class="menu-card-icon">🌅</span>
           <h3 class="menu-card-title">Happy Hour</h3>
-          <p class="menu-card-desc">Unwind with curated deals on cocktails & small bites before dinner.</p>
+          <p class="menu-card-desc">Pre-dinner cocktails & bites — the perfect warm-up before the night.</p>
           <span class="menu-card-link">View Menu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
         </div>
-      </a>
-      <a href="menu/drinks/drinks.pdf" target="_blank" rel="noopener" class="menu-card menu-card--drinks reveal reveal-delay-4">
+      </div>
+      <div class="menu-card menu-card--drinks reveal reveal-delay-4" data-menu-pdf="menu/drinks/drinks.pdf">
         <div class="menu-card-bg"></div>
         <div class="menu-card-content">
-          <span class="menu-card-icon">🍸</span>
           <h3 class="menu-card-title">Drinks</h3>
-          <p class="menu-card-desc">Extensive wine list, champagne, craft cocktails & signature spirits.</p>
+          <p class="menu-card-desc">Craft cocktails, premium spirits, champagne & an extensive wine list.</p>
           <span class="menu-card-link">View Menu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
         </div>
-      </a>
+      </div>
     </div>
   </div>
 </section>
@@ -804,42 +1351,56 @@ option { background: #1a1a1a; }
       <div class="section-divider" style="margin: 24px auto 0;"></div>
     </div>
     <div class="spaces-grid">
-      <a href="spases/present.png" target="_blank" rel="noopener" class="space-card reveal reveal-delay-1">
+      <div class="space-card reveal reveal-delay-1" data-img="spases/outdoor_terrace/outdoor_terrace.png">
         <div class="space-card-bg space-card--terrace"></div>
         <div class="space-card-content">
           <h3 class="space-card-title">Outdoor Terrace</h3>
-          <p class="space-card-desc">Lushly landscaped waterfront garden with intimate lighting — the vibe of a chic South-of-France beach club.</p>
+          <p class="space-card-desc">Waterfront open-air lounge with ambient lighting, live music, and panoramic views of the bay.</p>
           <span class="space-card-cap">Up to 100 Guests</span>
         </div>
-      </a>
-      <a href="spases/present.png" target="_blank" rel="noopener" class="space-card reveal reveal-delay-2">
+      </div>
+      <div class="space-card reveal reveal-delay-2" data-img="spases/the_living_room/the_living_room.png">
         <div class="space-card-bg space-card--living"></div>
         <div class="space-card-content">
           <h3 class="space-card-title">The Living Room</h3>
-          <p class="space-card-desc">Cozy indoor lounge setting with plush seating, warm ambient light, and an intimate atmosphere for elegant evenings.</p>
+          <p class="space-card-desc">Intimate indoor lounge with plush seating, warm ambient glow, and a curated cocktail atmosphere.</p>
           <span class="space-card-cap">Up to 60 Guests</span>
         </div>
-      </a>
-      <a href="spases/present.png" target="_blank" rel="noopener" class="space-card reveal reveal-delay-3">
+      </div>
+      <div class="space-card reveal reveal-delay-3" data-img="spases/exclusive_dining/exclusive_dining.png">
         <div class="space-card-bg space-card--exclusive"></div>
         <div class="space-card-content">
           <h3 class="space-card-title">Exclusive Dining</h3>
-          <p class="space-card-desc">Private banquet-style setup for milestone celebrations, corporate events, and curated chef's table experiences.</p>
+          <p class="space-card-desc">Private banquet-style space for milestone celebrations, corporate events, and chef's table dining.</p>
           <span class="space-card-cap">Private Events</span>
         </div>
-      </a>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- EVENTS CTA -->
 <section class="events-cta" id="events">
-  <div class="container reveal">
-    <p class="section-tag">Private Events</p>
-    <h2 class="section-title" style="margin-bottom:20px;">Host Your Next <em style="font-family:var(--serif);font-style:italic;color:var(--gold);">Celebration</em> at LIQUE</h2>
-    <div class="urgency">Weekend dates filling fast — Book now for 2026</div>
-    <p>Birthdays, corporate gatherings, rehearsal dinners, and milestone celebrations — up to 160 guests with a dedicated event coordinator and custom banquet menus.</p>
-    <a href="https://lique.tripleseat.com/party_request/42471" target="_blank" rel="noopener" class="btn btn--gold">Book a Private Event</a>
+  <div class="container">
+    <div style="text-align:center; margin-bottom:60px;" class="reveal">
+      <p class="section-tag">Private Events & Catering</p>
+      <h2 class="section-title">Host Your Next <em style="font-family:var(--serif);font-style:italic;color:var(--gold);">Celebration</em> at LIQUE</h2>
+      <div class="section-divider" style="margin: 24px auto 0;"></div>
+    </div>
+    <div class="events-grid">
+      <div class="events-video reveal">
+        <video autoplay muted loop playsinline>
+          <source src="private/private.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="events-text reveal reveal-delay-2">
+        <div class="urgency">Weekend dates filling fast &#8212; Book now for 2026</div>
+        <p>Transform your special occasion into an unforgettable waterfront experience. From intimate birthday dinners and corporate receptions to rehearsal dinners under the stars — LIQUE hosts up to 160 guests with a seamless blend of elegance and energy.</p>
+        <p>A dedicated event coordinator handles every detail: custom Mediterranean menus, curated cocktail packages, and personalized d&eacute;cor. Choose the sophisticated Exclusive Dining room for private seated dinners, the vibrant Living Room for lounge-style gatherings, or the Outdoor Terrace for sunset celebrations on the water.</p>
+        <p>Full-service catering, premium bar packages, live entertainment, and A/V capabilities — we handle everything while you enjoy the night.</p>
+        <a href="https://lique.tripleseat.com/party_request/42471" target="_blank" rel="noopener" class="btn btn--gold">Book a Private Event</a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -853,19 +1414,19 @@ option { background: #1a1a1a; }
     </div>
     <div class="reviews-grid">
       <div class="review-card reveal reveal-delay-1">
-        <div class="review-stars">★ ★ ★ ★ ★</div>
-        <p class="review-text">"The waterfront terrace is absolutely magical at sunset. Every dish from the Mediterranean menu was exquisite — we'll be back every weekend."</p>
-        <p class="review-author">Jessica M. — <span class="review-source">Google</span></p>
+        <div class="review-stars">&#9733; &#9733; &#9733; &#9733; &#9733;</div>
+        <p class="review-text">"The vibe transitions seamlessly from an elegant dinner to a nightlife experience. The waterfront terrace at sunset is absolutely magical — and the DJ set kept us there until close."</p>
+        <p class="review-author">Jessica M. &#8212; <span class="review-source">Google</span></p>
       </div>
       <div class="review-card reveal reveal-delay-2">
-        <div class="review-stars">★ ★ ★ ★ ★</div>
-        <p class="review-text">"Best Sunday brunch in North Miami Beach, hands down. The atmosphere, the music, the cocktails — everything was perfect for our anniversary."</p>
-        <p class="review-author">Robert K. — <span class="review-source">Yelp</span></p>
+        <div class="review-stars">&#9733; &#9733; &#9733; &#9733; &#9733;</div>
+        <p class="review-text">"Best Sunday brunch in Miami, hands down. The Mediterranean plates are next level, and the cocktails are perfection. We came for brunch and stayed all afternoon."</p>
+        <p class="review-author">Robert K. &#8212; <span class="review-source">Yelp</span></p>
       </div>
       <div class="review-card reveal reveal-delay-3">
-        <div class="review-stars">★ ★ ★ ★ ★</div>
-        <p class="review-text">"We hosted a private dinner for 50 guests and the team made every detail seamless. The Living Room space is stunning — South-of-France glamour."</p>
-        <p class="review-author">Amanda S. — <span class="review-source">OpenTable</span></p>
+        <div class="review-stars">&#9733; &#9733; &#9733; &#9733; &#9733;</div>
+        <p class="review-text">"We hosted a private event for 50 guests and the team was flawless. The Living Room is perfect for a lounge-style celebration — the atmosphere is unmatched in Miami."</p>
+        <p class="review-author">Amanda S. &#8212; <span class="review-source">OpenTable</span></p>
       </div>
     </div>
   </div>
@@ -880,30 +1441,46 @@ option { background: #1a1a1a; }
         <h2 class="section-title">Visit LIQUE Miami</h2>
         <div class="section-divider"></div>
 
-        <h3>Address</h3>
-        <a href="https://www.google.com/maps/search/?api=1&query=3957+NE+163rd+St+North+Miami+Beach+FL+33160" target="_blank" rel="noopener" class="clickable">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          3957 NE 163rd St, North Miami Beach, FL 33160
-        </a>
+        <div class="contact-details-grid">
+          <!-- Contact / Phone -->
+          <div class="contact-detail-item">
+            <svg class="contact-detail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <div>
+              <h4>Contact</h4>
+              <a href="tel:+13057052425">+1 (305) 705-2425</a>
+            </div>
+          </div>
+          <!-- Email -->
+          <div class="contact-detail-item">
+            <svg class="contact-detail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <div>
+              <h4>Email</h4>
+              <a href="mailto:info@liquemiami.com">info@liquemiami.com</a>
+            </div>
+          </div>
+          <!-- Location -->
+          <div class="contact-detail-item">
+            <svg class="contact-detail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <div>
+              <h4>Location</h4>
+              <p>LIQUE Miami</p>
+              <p>3957 NE 163rd St, North Miami Beach, FL 33160</p>
+            </div>
+          </div>
+          <!-- Hours -->
+          <div class="contact-detail-item">
+            <svg class="contact-detail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <div>
+              <h4>Hours</h4>
+              <p>Mon &#8211; Thu: 6 PM &#8211; 1 AM</p>
+              <p>Fri &#8211; Sat: 4 PM &#8211; 2 AM</p>
+              <p>Sunday: 12 PM &#8211; 12 AM</p>
+            </div>
+          </div>
+        </div>
 
-        <h3>Phone</h3>
-        <a href="tel:+13057052425" class="clickable">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-          +1 (305) 705-2425
-        </a>
-
-        <h3>Email</h3>
-        <a href="mailto:info@liquemiami.com" class="clickable">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-          info@liquemiami.com
-        </a>
-
-        <h3>Working Hours</h3>
-        <div class="hours-grid">
-          <span class="hours-day">Monday – Thursday</span><span class="hours-time">6 pm – 1 am</span>
-          <span class="hours-day">Friday – Saturday</span><span class="hours-time">4 pm – 2 am</span>
-          <span class="hours-day">Sunday</span><span class="hours-time">12 pm – 12 am</span>
-          <span class="hours-day">Sunday Brunch</span><span class="hours-time">12 pm – 4 pm</span>
+        <div class="contact-map" style="margin-top: 24px;">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3587.94!2d-80.1478!3d25.9284!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88d9ad5a57c4cd69%3A0x5e0c4e9e7f5b8c0e!2s3957%20NE%20163rd%20St%2C%20North%20Miami%20Beach%2C%20FL%2033160!5e0!3m2!1sen!2sus!4v1700000000000" width="100%" height="200" style="border:0; border-radius: 4px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
         </div>
 
         <h3>Follow Us</h3>
@@ -945,10 +1522,10 @@ option { background: #1a1a1a; }
               <label class="form-label">Guests</label>
               <select class="form-input" name="guests">
                 <option value="">Select</option>
-                <option>1–2</option>
-                <option>3–4</option>
-                <option>5–6</option>
-                <option>7–10</option>
+                <option>1&#8211;2</option>
+                <option>3&#8211;4</option>
+                <option>5&#8211;6</option>
+                <option>7&#8211;10</option>
                 <option>10+</option>
               </select>
             </div>
@@ -956,13 +1533,13 @@ option { background: #1a1a1a; }
           <div class="form-row">
             <div class="form-group full">
               <label class="form-label">Special Requests (optional)</label>
-              <input type="text" class="form-input" name="notes" placeholder="Allergies, celebration, seating preference…">
+              <input type="text" class="form-input" name="notes" placeholder="Allergies, celebration, seating preference...">
             </div>
           </div>
           <div class="hp-field" aria-hidden="true">
             <label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
           </div>
-          <button type="submit" class="btn btn--gold btn-submit">Request Reservation</button>
+          <button type="submit" class="btn btn--gold btn-submit btn-inactive">Request Reservation</button>
         </form>
       </div>
     </div>
@@ -976,15 +1553,188 @@ option { background: #1a1a1a; }
   </div>
 </footer>
 
+<!-- EXPLORE MENU MODAL -->
+<div class="explore-menu-modal" id="exploreMenuModal">
+  <button class="explore-menu-modal-close" id="exploreMenuModalClose">&times;</button>
+  <div class="explore-menu-modal-inner">
+    <div style="text-align:center; margin-bottom:60px;">
+      <p class="section-tag">Culinary Experience</p>
+      <h2 class="section-title">Our Menus</h2>
+      <div class="section-divider" style="margin: 24px auto 0;"></div>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-card menu-card--dinner" data-menu-pdf="menu/dinner/dinner.pdf">
+        <div class="menu-card-bg"></div>
+        <div class="menu-card-content">
+          <h3 class="menu-card-title">Dinner</h3>
+          <p class="menu-card-desc">Refined Mediterranean cuisine — seafood, signature plates, chef's artistry.</p>
+          <span class="menu-card-link">View Menu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </div>
+      </div>
+      <div class="menu-card menu-card--brunch" data-menu-pdf="menu/sunday_brunch/sunday_brunch.pdf">
+        <div class="menu-card-bg"></div>
+        <div class="menu-card-content">
+          <h3 class="menu-card-title">Sunday Brunch</h3>
+          <p class="menu-card-desc">12 pm &#8211; 4 pm every Sunday. Signature cocktails & brunch favorites.</p>
+          <span class="menu-card-link">View Menu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </div>
+      </div>
+      <div class="menu-card menu-card--happy" data-menu-pdf="menu/happy_hour/happy_hour.pdf">
+        <div class="menu-card-bg"></div>
+        <div class="menu-card-content">
+          <h3 class="menu-card-title">Happy Hour</h3>
+          <p class="menu-card-desc">Pre-dinner cocktails & bites — the perfect warm-up before the night.</p>
+          <span class="menu-card-link">View Menu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </div>
+      </div>
+      <div class="menu-card menu-card--drinks" data-menu-pdf="menu/drinks/drinks.pdf">
+        <div class="menu-card-bg"></div>
+        <div class="menu-card-content">
+          <h3 class="menu-card-title">Drinks</h3>
+          <p class="menu-card-desc">Craft cocktails, premium spirits, champagne & an extensive wine list.</p>
+          <span class="menu-card-link">View Menu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SPACE MODAL -->
+<div class="space-modal" id="spaceModal">
+  <button class="space-modal-close" id="spaceModalClose">&times;</button>
+  <img class="space-modal-img" id="spaceModalImg" src="" alt="">
+</div>
+
+<!-- MENU MODAL -->
+<div class="menu-modal" id="menuModal">
+  <div class="menu-modal-ghost" id="menuModalGhost"></div>
+  <button class="menu-modal-close" id="menuModalClose">&times;</button>
+  <div class="menu-modal-body" id="menuModalBody"></div>
+  <button class="menu-modal-reserve" id="menuModalReserve" onclick="openReserveModal(event, true)">Reserve a Table</button>
+</div>
+
+<!-- RESERVE MODAL -->
+<!-- PRIVATE EVENTS MODAL -->
+<div class="private-modal" id="privateModal">
+  <button class="private-modal-close" id="privateModalClose">&times;</button>
+  <div class="private-modal-inner">
+    <div style="text-align:center; margin-bottom:60px;">
+      <p class="section-tag">Private Events & Catering</p>
+      <h2 class="section-title">Host Your Next <em style="font-family:var(--serif);font-style:italic;color:var(--gold);">Celebration</em> at LIQUE</h2>
+      <div class="section-divider" style="margin: 24px auto 0;"></div>
+    </div>
+    <div class="private-modal-grid">
+      <div class="private-modal-video">
+        <video autoplay muted loop playsinline>
+          <source src="private/private.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="private-modal-text">
+        <div class="urgency">Weekend dates filling fast &#8212; Book now for 2026</div>
+        <p>Transform your special occasion into an unforgettable waterfront experience. From intimate birthday dinners and corporate receptions to rehearsal dinners under the stars — LIQUE hosts up to 160 guests with a seamless blend of elegance and energy.</p>
+        <p>A dedicated event coordinator handles every detail: custom Mediterranean menus, curated cocktail packages, and personalized d&eacute;cor. Choose the sophisticated Exclusive Dining room for private seated dinners, the vibrant Living Room for lounge-style gatherings, or the Outdoor Terrace for sunset celebrations on the water.</p>
+        <p>Full-service catering, premium bar packages, live entertainment, and A/V capabilities — we handle everything while you enjoy the night.</p>
+        <a href="https://lique.tripleseat.com/party_request/42471" target="_blank" rel="noopener" class="btn btn--gold">Book a Private Event</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="reserve-modal" id="reserveModal">
+  <div class="reserve-modal-box">
+    <button class="reserve-modal-close" id="reserveModalClose">&times;</button>
+    <h3 style="font-family:var(--serif);font-size:28px;font-weight:300;margin-bottom:8px;">Reserve Your Table</h3>
+    <p style="color:var(--text-muted);font-size:13px;margin-bottom:28px;">Fill in the details below and we'll confirm within 2 hours.</p>
+    <form id="reserveFormModal" onsubmit="return handleReservation(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Name</label>
+          <input type="text" class="form-input" name="name" placeholder="Your name">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone</label>
+          <input type="tel" class="form-input" name="phone" placeholder="+1 (___) ___-____">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group" style="position:relative;">
+          <label class="form-label">Date</label>
+          <input type="text" class="form-input" name="date" id="datePickerInputModal" placeholder="Select date" readonly style="cursor:pointer;">
+          <div class="datepicker" id="datepickerModal"></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Guests</label>
+          <select class="form-input" name="guests">
+            <option value="">Select</option>
+            <option>1&#8211;2</option>
+            <option>3&#8211;4</option>
+            <option>5&#8211;6</option>
+            <option>7&#8211;10</option>
+            <option>10+</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group full">
+          <label class="form-label">Special Requests (optional)</label>
+          <input type="text" class="form-input" name="notes" placeholder="Allergies, celebration, seating preference...">
+        </div>
+      </div>
+      <div class="hp-field" aria-hidden="true">
+        <label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+      </div>
+      <button type="submit" class="btn btn--gold btn-submit btn-inactive">Request Reservation</button>
+    </form>
+  </div>
+</div>
+
 <!-- TOAST -->
 <div class="toast" id="toast">
-  <span class="toast-icon">✓</span>
+  <span class="toast-icon">&#10003;</span>
   <span id="toastMsg">Reservation request sent!</span>
 </div>
 
 <script>
 // Record page load time for spam detection
 window.__formLoadedAt = Date.now();
+
+// === EXPLORE MENU MODAL ===
+function openExploreMenuModal(e) {
+  if (e) e.preventDefault();
+  var modal = document.getElementById('exploreMenuModal');
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  requestAnimationFrame(function() {
+    requestAnimationFrame(function() {
+      modal.classList.add('visible');
+    });
+  });
+}
+function closeExploreMenuModal() {
+  var modal = document.getElementById('exploreMenuModal');
+  modal.classList.remove('visible');
+  setTimeout(function() {
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+  }, 400);
+}
+(function() {
+  var modal = document.getElementById('exploreMenuModal');
+  var closeBtn = document.getElementById('exploreMenuModalClose');
+  closeBtn.addEventListener('click', function(e) { e.stopPropagation(); closeExploreMenuModal(); });
+  modal.addEventListener('click', function(e) {
+    if (!e.target.closest('.menu-card') && !e.target.closest('.explore-menu-modal-close')) closeExploreMenuModal();
+  });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && modal.classList.contains('open') && !document.getElementById('menuModal').classList.contains('open')) closeExploreMenuModal();
+  });
+  // Attach menu card click handlers inside the modal — open PDF on top, keep explore modal open
+  modal.querySelectorAll('.menu-card[data-menu-pdf]').forEach(function(card) {
+    card.addEventListener('click', function() {
+      window.openMenuModal(card);
+    });
+  });
+})();
 
 // Nav scroll
 const nav = document.getElementById('nav');
@@ -1005,6 +1755,421 @@ function closeMobile() {
   mobileMenu.classList.remove('open');
   document.body.style.overflow = '';
 }
+
+// Space modal with zoom
+(function() {
+  var modal = document.getElementById('spaceModal');
+  var img = document.getElementById('spaceModalImg');
+  var closeBtn = document.getElementById('spaceModalClose');
+  var activeCard = null;
+  var scale = 1;
+  var panX = 0, panY = 0;
+  var drag = { active: false, startX: 0, startY: 0, panX: 0, panY: 0, moved: false };
+
+  function applyTransform() {
+    img.style.transform = 'translate(' + panX + 'px,' + panY + 'px) scale(' + scale + ')';
+  }
+
+  function resetZoom() {
+    scale = 1; panX = 0; panY = 0;
+    img.classList.remove('zoomed', 'dragging');
+    img.style.transform = '';
+  }
+
+  function openSpaceModal(card) {
+    activeCard = card;
+    resetZoom();
+    var rect = card.getBoundingClientRect();
+    img.src = card.dataset.img;
+    img.style.transition = 'none';
+    img.style.top = rect.top + 'px';
+    img.style.left = rect.left + 'px';
+    img.style.width = rect.width + 'px';
+    img.style.height = rect.height + 'px';
+    img.style.objectFit = 'cover';
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    requestAnimationFrame(function() {
+      requestAnimationFrame(function() {
+        modal.classList.add('visible');
+        img.style.transition = '';
+        var vw = window.innerWidth * 0.9;
+        var vh = window.innerHeight * 0.9;
+        img.style.objectFit = 'contain';
+        img.style.width = vw + 'px';
+        img.style.height = vh + 'px';
+        img.style.top = (window.innerHeight - vh) / 2 + 'px';
+        img.style.left = (window.innerWidth - vw) / 2 + 'px';
+      });
+    });
+  }
+
+  function closeSpaceModal() {
+    if (!activeCard) return;
+    resetZoom();
+    var rect = activeCard.getBoundingClientRect();
+    modal.classList.remove('visible');
+    img.style.transition = '';
+    img.style.objectFit = 'cover';
+    img.style.top = rect.top + 'px';
+    img.style.left = rect.left + 'px';
+    img.style.width = rect.width + 'px';
+    img.style.height = rect.height + 'px';
+    img.addEventListener('transitionend', function handler() {
+      img.removeEventListener('transitionend', handler);
+      modal.classList.remove('open');
+      document.body.style.overflow = '';
+      activeCard = null;
+    });
+  }
+
+  // Open cards
+  document.querySelectorAll('.space-card[data-img]').forEach(function(card) {
+    card.addEventListener('click', function() { openSpaceModal(card); });
+  });
+  closeBtn.addEventListener('click', function(e) { e.stopPropagation(); closeSpaceModal(); });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && modal.classList.contains('open')) closeSpaceModal();
+  });
+
+  // === DRAG TO PAN + SHORT CLICK TO CLOSE ===
+  modal.addEventListener('mousedown', function(e) {
+    if (e.button !== 0) return;
+    drag.startX = e.clientX;
+    drag.startY = e.clientY;
+    drag.moved = false;
+    if (scale > 1) {
+      drag.active = true;
+      drag.panX = panX;
+      drag.panY = panY;
+      img.classList.add('dragging');
+      e.preventDefault();
+    }
+  });
+
+  window.addEventListener('mousemove', function(e) {
+    if (!modal.classList.contains('open')) return;
+    var dx = e.clientX - drag.startX;
+    var dy = e.clientY - drag.startY;
+    if (Math.abs(dx) > 4 || Math.abs(dy) > 4) drag.moved = true;
+    if (drag.active) {
+      panX = drag.panX + dx;
+      panY = drag.panY + dy;
+      applyTransform();
+    }
+  });
+
+  window.addEventListener('mouseup', function() {
+    if (!modal.classList.contains('open')) return;
+    if (drag.active) {
+      drag.active = false;
+      img.classList.remove('dragging');
+    }
+    if (!drag.moved) closeSpaceModal();
+  });
+
+  // === ZOOM: mouse wheel ===
+  modal.addEventListener('wheel', function(e) {
+    e.preventDefault();
+    var delta = e.deltaY > 0 ? -0.15 : 0.15;
+    var newScale = Math.min(Math.max(scale + delta, 1), 5);
+    if (newScale === 1) {
+      resetZoom();
+    } else {
+      var imgRect = img.getBoundingClientRect();
+      var cx = e.clientX - imgRect.left - imgRect.width / 2;
+      var cy = e.clientY - imgRect.top - imgRect.height / 2;
+      var factor = newScale / scale;
+      panX = cx - factor * (cx - panX);
+      panY = cy - factor * (cy - panY);
+      scale = newScale;
+      img.classList.add('zoomed');
+      applyTransform();
+    }
+  }, { passive: false });
+
+  // === ZOOM + PAN: touch pinch ===
+  var lastPinchDist = 0;
+  var lastTouchX = 0, lastTouchY = 0;
+  var touchMoved = false;
+
+  function getTouchDist(t) {
+    var dx = t[0].clientX - t[1].clientX;
+    var dy = t[0].clientY - t[1].clientY;
+    return Math.sqrt(dx * dx + dy * dy);
+  }
+
+  img.addEventListener('touchstart', function(e) {
+    touchMoved = false;
+    if (e.touches.length === 2) {
+      e.preventDefault();
+      lastPinchDist = getTouchDist(e.touches);
+    } else if (e.touches.length === 1) {
+      lastTouchX = e.touches[0].clientX;
+      lastTouchY = e.touches[0].clientY;
+    }
+  }, { passive: false });
+
+  img.addEventListener('touchmove', function(e) {
+    touchMoved = true;
+    if (e.touches.length === 2) {
+      e.preventDefault();
+      var dist = getTouchDist(e.touches);
+      var delta = (dist - lastPinchDist) * 0.008;
+      var newScale = Math.min(Math.max(scale + delta, 1), 5);
+      if (newScale === 1) {
+        resetZoom();
+      } else {
+        var imgRect = img.getBoundingClientRect();
+        var cx = (e.touches[0].clientX + e.touches[1].clientX) / 2 - imgRect.left - imgRect.width / 2;
+        var cy = (e.touches[0].clientY + e.touches[1].clientY) / 2 - imgRect.top - imgRect.height / 2;
+        var factor = newScale / scale;
+        panX = cx - factor * (cx - panX);
+        panY = cy - factor * (cy - panY);
+        scale = newScale;
+        img.classList.add('zoomed');
+        applyTransform();
+      }
+      lastPinchDist = dist;
+    } else if (e.touches.length === 1 && scale > 1) {
+      e.preventDefault();
+      panX += e.touches[0].clientX - lastTouchX;
+      panY += e.touches[0].clientY - lastTouchY;
+      lastTouchX = e.touches[0].clientX;
+      lastTouchY = e.touches[0].clientY;
+      applyTransform();
+    }
+  }, { passive: false });
+
+  img.addEventListener('touchend', function(e) {
+    if (e.touches.length === 0 && !touchMoved) closeSpaceModal();
+  });
+})();
+
+// Menu modal — PDF viewer with zoom
+(function() {
+  const modal = document.getElementById('menuModal');
+  const ghost = document.getElementById('menuModalGhost');
+  const body = document.getElementById('menuModalBody');
+  const closeBtn = document.getElementById('menuModalClose');
+  let activeMenuCard = null;
+  let currentScale = 1;
+  let pdfDoc = null;
+  let renderedCanvases = [];
+  const BASE_RENDER_SCALE = 2; // render at 2x for sharpness
+
+  // Detect mobile
+  const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+  // Load pdf.js dynamically
+  let pdfjsLib = null;
+  async function loadPdfJs() {
+    if (pdfjsLib) return pdfjsLib;
+    pdfjsLib = await import('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.9.155/pdf.min.mjs');
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.9.155/pdf.worker.min.mjs';
+    return pdfjsLib;
+  }
+
+  function applyZoom() {
+    renderedCanvases.forEach(function(c) {
+      c.style.transform = 'scale(' + currentScale + ')';
+      c.style.marginBottom = (8 + (currentScale - 1) * c.height) + 'px';
+    });
+  }
+
+  async function renderPdf(url) {
+    const lib = await loadPdfJs();
+    const loadingTask = lib.getDocument(url);
+    pdfDoc = await loadingTask.promise;
+    body.innerHTML = '';
+    renderedCanvases = [];
+    const numPages = pdfDoc.numPages;
+
+    for (let i = 1; i <= numPages; i++) {
+      const page = await pdfDoc.getPage(i);
+      const viewport = page.getViewport({ scale: BASE_RENDER_SCALE });
+      const canvas = document.createElement('canvas');
+      canvas.width = viewport.width;
+      canvas.height = viewport.height;
+      canvas.style.width = viewport.width / BASE_RENDER_SCALE + 'px';
+      canvas.style.height = viewport.height / BASE_RENDER_SCALE + 'px';
+      body.appendChild(canvas);
+      renderedCanvases.push(canvas);
+      const ctx = canvas.getContext('2d');
+      await page.render({ canvasContext: ctx, viewport: viewport }).promise;
+    }
+  }
+
+  function getCardBgImage(card) {
+    const bgEl = card.querySelector('.menu-card-bg');
+    if (!bgEl) return '';
+    return getComputedStyle(bgEl).backgroundImage;
+  }
+
+  window.openMenuModal = openMenuModal;
+  function openMenuModal(card) {
+    activeMenuCard = card;
+    currentScale = 1;
+
+    // Ghost: snapshot card position and fly-out
+    const rect = card.getBoundingClientRect();
+    ghost.style.transition = 'none';
+    ghost.style.top = rect.top + 'px';
+    ghost.style.left = rect.left + 'px';
+    ghost.style.width = rect.width + 'px';
+    ghost.style.height = rect.height + 'px';
+    ghost.style.opacity = '1';
+    ghost.style.backgroundImage = getCardBgImage(card);
+    ghost.style.backgroundSize = 'cover';
+    ghost.style.backgroundPosition = 'center';
+
+    body.innerHTML = '<div style="color:var(--text-muted);font-size:13px;letter-spacing:2px;text-transform:uppercase;padding-top:45vh;">Loading menu\u2026</div>';
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+
+    // Animate ghost to center
+    requestAnimationFrame(function() {
+      requestAnimationFrame(function() {
+        modal.classList.add('visible');
+        ghost.style.transition = '';
+        const tw = Math.min(window.innerWidth * 0.6, 500);
+        const th = tw * 1.4;
+        ghost.style.top = (window.innerHeight - th) / 2 + 'px';
+        ghost.style.left = (window.innerWidth - tw) / 2 + 'px';
+        ghost.style.width = tw + 'px';
+        ghost.style.height = th + 'px';
+        ghost.style.opacity = '0';
+      });
+    });
+
+    // Load and render PDF
+    renderPdf(card.dataset.menuPdf);
+  }
+
+  function closeMenuModal() {
+    if (!activeMenuCard) return;
+    const rect = activeMenuCard.getBoundingClientRect();
+
+    // Reset zoom
+    currentScale = 1;
+    applyZoom();
+
+    // Animate ghost back
+    ghost.style.opacity = '1';
+    ghost.style.transition = '';
+    ghost.style.top = rect.top + 'px';
+    ghost.style.left = rect.left + 'px';
+    ghost.style.width = rect.width + 'px';
+    ghost.style.height = rect.height + 'px';
+
+    modal.classList.remove('visible');
+    ghost.addEventListener('transitionend', function handler() {
+      ghost.removeEventListener('transitionend', handler);
+      modal.classList.remove('open');
+      // Keep overflow hidden if explore menu modal is still open
+      if (!document.getElementById('exploreMenuModal').classList.contains('open')) {
+        document.body.style.overflow = '';
+      }
+      body.innerHTML = '';
+      renderedCanvases = [];
+      ghost.style.opacity = '0';
+      activeMenuCard = null;
+    });
+  }
+
+  // Open cards
+  document.querySelectorAll('.menu-card[data-menu-pdf]').forEach(function(card) {
+    card.addEventListener('click', function() { openMenuModal(card); });
+  });
+  closeBtn.addEventListener('click', function(e) { e.stopPropagation(); closeMenuModal(); });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && modal.classList.contains('open')) closeMenuModal();
+  });
+
+  // === DRAG TO PAN (when zoomed) + SHORT CLICK TO CLOSE ===
+  var dragState = { active: false, startX: 0, startY: 0, scrollLeft: 0, scrollTop: 0, moved: false };
+
+  modal.addEventListener('mousedown', function(e) {
+    if (e.button !== 0) return;
+    dragState.startX = e.clientX;
+    dragState.startY = e.clientY;
+    dragState.moved = false;
+
+    if (currentScale > 1) {
+      dragState.active = true;
+      dragState.scrollLeft = body.scrollLeft;
+      dragState.scrollTop = body.scrollTop;
+      body.style.cursor = 'grabbing';
+      e.preventDefault();
+    }
+  });
+
+  window.addEventListener('mousemove', function(e) {
+    if (!modal.classList.contains('open')) return;
+    var dx = e.clientX - dragState.startX;
+    var dy = e.clientY - dragState.startY;
+    if (Math.abs(dx) > 4 || Math.abs(dy) > 4) dragState.moved = true;
+
+    if (dragState.active) {
+      body.scrollLeft = dragState.scrollLeft - dx;
+      body.scrollTop = dragState.scrollTop - dy;
+    }
+  });
+
+  window.addEventListener('mouseup', function() {
+    if (!modal.classList.contains('open')) return;
+    if (dragState.active) {
+      dragState.active = false;
+      body.style.cursor = '';
+    }
+    // Short click (no significant movement) — close
+    if (!dragState.moved) {
+      closeMenuModal();
+    }
+  });
+
+  // === ZOOM: Ctrl + mouse wheel (desktop) ===
+  body.addEventListener('wheel', function(e) {
+    if (!e.ctrlKey) return;
+    e.preventDefault();
+    var delta = e.deltaY > 0 ? -0.15 : 0.15;
+    currentScale = Math.min(Math.max(currentScale + delta, 0.5), 4);
+    applyZoom();
+    if (currentScale <= 1) {
+      body.style.overflowX = 'hidden';
+    } else {
+      body.style.overflowX = 'auto';
+    }
+
+  }, { passive: false });
+
+  // === ZOOM: pinch on mobile ===
+  var lastPinchDist = 0;
+
+  function getTouchDist(t) {
+    var dx = t[0].clientX - t[1].clientX;
+    var dy = t[0].clientY - t[1].clientY;
+    return Math.sqrt(dx * dx + dy * dy);
+  }
+
+  body.addEventListener('touchstart', function(e) {
+    if (e.touches.length === 2) {
+      lastPinchDist = getTouchDist(e.touches);
+    }
+  }, { passive: true });
+
+  body.addEventListener('touchmove', function(e) {
+    if (e.touches.length === 2) {
+      e.preventDefault();
+      var dist = getTouchDist(e.touches);
+      var delta = (dist - lastPinchDist) * 0.006;
+      currentScale = Math.min(Math.max(currentScale + delta, 0.5), 4);
+      applyZoom();
+      lastPinchDist = dist;
+  
+    }
+  }, { passive: false });
+})();
 
 // Scroll reveal
 const reveals = document.querySelectorAll('.reveal');
@@ -1087,6 +2252,7 @@ reveals.forEach(el => observer.observe(el));
       const dd = String(d).padStart(2, '0');
       input.value = `${mm}/${dd}/${viewYear}`;
       input.dataset.isoValue = `${viewYear}-${mm}-${dd}`;
+      input.dispatchEvent(new Event('datepicked'));
       render();
       picker.classList.remove('open');
     }
@@ -1105,6 +2271,43 @@ reveals.forEach(el => observer.observe(el));
   });
 })();
 
+// Enable submit button only when all required fields are filled
+document.querySelectorAll('#reserveForm, #reserveFormModal').forEach(function(form) {
+  const btn = form.querySelector('.btn-submit');
+  const fields = form.querySelectorAll('input[name="name"], input[name="phone"], input[name="date"], select[name="guests"]');
+
+  function check() {
+    const allFilled = Array.from(fields).every(f => f.value.trim() !== '');
+    btn.classList.toggle('btn-inactive', !allFilled);
+  }
+
+  fields.forEach(f => {
+    f.addEventListener('input', function() { this.classList.remove('input-error'); check(); });
+    f.addEventListener('change', function() { this.classList.remove('input-error'); check(); });
+  });
+
+  // Highlight empty required fields on inactive button click
+  btn.addEventListener('click', function(e) {
+    if (!btn.classList.contains('btn-inactive')) return;
+    e.preventDefault();
+    fields.forEach(f => {
+      if (!f.value.trim()) {
+        f.classList.remove('input-error');
+        void f.offsetWidth;
+        f.classList.add('input-error');
+      }
+    });
+    const firstEmpty = Array.from(fields).find(f => !f.value.trim());
+    if (firstEmpty) firstEmpty.focus();
+  });
+
+  // Re-check when datepicker sets the date (listens for custom event)
+  const dateInput = form.querySelector('input[name="date"]');
+  if (dateInput) {
+    dateInput.addEventListener('datepicked', function() { this.classList.remove('input-error'); check(); });
+  }
+});
+
 // Toast
 function showToast(msg) {
   const toast = document.getElementById('toast');
@@ -1118,6 +2321,7 @@ async function handleReservation(e) {
   e.preventDefault();
   const form = e.target;
   const btn = form.querySelector('.btn-submit');
+  if (btn.classList.contains('btn-inactive')) return false;
 
   // Validate required fields (all except notes)
   const requiredFields = form.querySelectorAll('input[name="name"], input[name="phone"], input[name="date"], select[name="guests"]');
@@ -1136,15 +2340,15 @@ async function handleReservation(e) {
   const data = {
     name: form.name.value,
     phone: form.phone.value,
-    date: document.getElementById('datePickerInput').dataset.isoValue || form.date.value,
+    date: (form.querySelector('[name="date"]').dataset.isoValue) || form.date.value,
     guests: form.guests.value,
     notes: form.notes.value,
     website: form.website.value,
     _t: Date.now() - window.__formLoadedAt,
   };
 
-  btn.disabled = true;
-  btn.textContent = 'Sending…';
+  btn.classList.add('btn-inactive');
+  btn.textContent = 'Sending\u2026';
 
   try {
     const res = await fetch('/api/reservations', {
@@ -1175,12 +2379,203 @@ async function handleReservation(e) {
     form.reset();
     showToast(`Thank you, ${data.name}! Your reservation for ${data.guests} on ${data.date} has been received.`);
   } finally {
-    btn.disabled = false;
     btn.textContent = 'Request Reservation';
+    const fields = form.querySelectorAll('input[name="name"], input[name="phone"], input[name="date"], select[name="guests"]');
+    const allFilled = Array.from(fields).every(f => f.value.trim() !== '');
+    btn.classList.toggle('btn-inactive', !allFilled);
   }
 
   return false;
 }
+
+// Private Events Modal
+(function() {
+  const modal = document.getElementById('privateModal');
+  const closeBtn = document.getElementById('privateModalClose');
+  if (!modal) return;
+
+  function openModal() {
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => modal.classList.add('visible'));
+    });
+  }
+
+  function closeModal() {
+    modal.classList.remove('visible');
+    setTimeout(() => {
+      modal.classList.remove('open');
+      document.body.style.overflow = '';
+    }, 400);
+  }
+
+  window.openPrivateModal = function(e) {
+    if (e) e.preventDefault();
+    openModal();
+  };
+
+  closeBtn.addEventListener('click', closeModal);
+  modal.addEventListener('click', function(e) {
+    if (e.target === modal) closeModal();
+  });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+  });
+})();
+
+// Reserve Modal
+(function() {
+  const modal = document.getElementById('reserveModal');
+  const closeBtn = document.getElementById('reserveModalClose');
+  if (!modal) return;
+
+  function openModal() {
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => modal.classList.add('visible'));
+    });
+  }
+
+  function closeModal() {
+    modal.classList.remove('visible');
+    setTimeout(() => {
+      modal.classList.remove('open');
+      document.body.style.overflow = '';
+    }, 400);
+  }
+
+  var openedFromMenu = false;
+
+  window.openReserveModal = function(e, fromMenu) {
+    if (e) e.preventDefault();
+    openedFromMenu = !!fromMenu;
+    if (openedFromMenu) {
+      // hide menu modal visually but keep it open
+      document.getElementById('menuModal').style.visibility = 'hidden';
+    }
+    openModal();
+  };
+
+  function returnToMenu() {
+    if (openedFromMenu) {
+      document.getElementById('menuModal').style.visibility = '';
+      openedFromMenu = false;
+    }
+  }
+
+  closeBtn.addEventListener('click', function() { closeModal(); returnToMenu(); });
+  modal.addEventListener('click', function(e) {
+    if (e.target === modal) { closeModal(); returnToMenu(); }
+  });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && modal.classList.contains('open')) { closeModal(); returnToMenu(); }
+  });
+
+  // After successful submit, close modal
+  const origShowToast = window.showToast;
+  const modalForm = document.getElementById('reserveFormModal');
+  modalForm.addEventListener('submit', function() {
+    // Close modal after a short delay to allow toast to show
+    setTimeout(() => {
+      if (modal.classList.contains('open')) { closeModal(); returnToMenu(); }
+    }, 300);
+  });
+})();
+
+// Modal Date Picker (duplicate for the modal form)
+(function() {
+  const input = document.getElementById('datePickerInputModal');
+  const picker = document.getElementById('datepickerModal');
+  if (!input || !picker) return;
+
+  const now = new Date();
+  let viewYear = now.getFullYear();
+  let viewMonth = now.getMonth();
+  let selectedDate = null;
+
+  const monthNames = ['January','February','March','April','May','June',
+    'July','August','September','October','November','December'];
+
+  function isToday(y, m, d) {
+    return y === now.getFullYear() && m === now.getMonth() && d === now.getDate();
+  }
+
+  function isPast(y, m, d) {
+    const check = new Date(y, m, d);
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    return check < today;
+  }
+
+  function render() {
+    const firstDay = new Date(viewYear, viewMonth, 1).getDay();
+    const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+
+    let html = `<div class="dp-header">
+      <button type="button" class="dp-nav" data-dir="-1">&#8249;</button>
+      <span>${monthNames[viewMonth]} ${viewYear}</span>
+      <button type="button" class="dp-nav" data-dir="1">&#8250;</button>
+    </div>`;
+
+    html += '<div class="dp-weekdays">';
+    ['Su','Mo','Tu','We','Th','Fr','Sa'].forEach(d => html += `<span>${d}</span>`);
+    html += '</div><div class="dp-days">';
+
+    for (let i = 0; i < firstDay; i++) html += '<span class="dp-day dp-empty"></span>';
+
+    for (let d = 1; d <= daysInMonth; d++) {
+      const past = isPast(viewYear, viewMonth, d);
+      const today = isToday(viewYear, viewMonth, d);
+      const sel = selectedDate && selectedDate.y === viewYear && selectedDate.m === viewMonth && selectedDate.d === d;
+      let cls = 'dp-day';
+      if (past) cls += ' dp-disabled';
+      if (today) cls += ' dp-today';
+      if (sel) cls += ' dp-selected';
+      html += `<button type="button" class="${cls}" data-day="${d}">${d}</button>`;
+    }
+
+    html += '</div>';
+    picker.innerHTML = html;
+  }
+
+  picker.addEventListener('click', function(e) {
+    e.stopPropagation();
+    const nav = e.target.closest('.dp-nav');
+    if (nav) {
+      const dir = parseInt(nav.dataset.dir);
+      viewMonth += dir;
+      if (viewMonth > 11) { viewMonth = 0; viewYear++; }
+      if (viewMonth < 0) { viewMonth = 11; viewYear--; }
+      render();
+      return;
+    }
+    const dayBtn = e.target.closest('.dp-day');
+    if (dayBtn && !dayBtn.classList.contains('dp-disabled') && !dayBtn.classList.contains('dp-empty')) {
+      const d = parseInt(dayBtn.dataset.day);
+      selectedDate = { y: viewYear, m: viewMonth, d: d };
+      const mm = String(viewMonth + 1).padStart(2, '0');
+      const dd = String(d).padStart(2, '0');
+      input.value = `${mm}/${dd}/${viewYear}`;
+      input.dataset.isoValue = `${viewYear}-${mm}-${dd}`;
+      input.dispatchEvent(new Event('datepicked'));
+      render();
+      picker.classList.remove('open');
+    }
+  });
+
+  input.addEventListener('click', function(e) {
+    e.stopPropagation();
+    render();
+    picker.classList.toggle('open');
+  });
+
+  document.addEventListener('click', function(e) {
+    if (!picker.contains(e.target) && e.target !== input) {
+      picker.classList.remove('open');
+    }
+  });
+})();
 </script>
 </body>
 </html>
